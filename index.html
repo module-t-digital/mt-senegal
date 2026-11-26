@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MT Senegal — Bâtiments préfabriqués et conteneurs en Afrique</title>
+<meta name="description" content="MT Senegal fabrique, livre et installe des bâtiments préfabriqués, conteneurs bureaux, bases vie, blocs sanitaires et hangars métalliques au Sénégal et partout en Afrique.">
+<link rel="icon" type="image/png" href="images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--red:#C5313A;--ink:#111111;--muted:#444444;--soft:#555555;--line:#E4E4E1;--bg2:#F4F4F2;--photo:#D9D9D6}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font-family:Barlow,"Helvetica Neue",Arial,sans-serif;font-size:17px}
+a{color:var(--ink)}a:hover{color:var(--red)}
+img{display:block;max-width:100%}
+input,select,textarea,button{font:inherit}
+.wrap{max-width:1280px;margin:0 auto;padding-left:24px;padding-right:24px}
+.cond{font-family:"Barlow Condensed",sans-serif;text-transform:uppercase}
+h1,h2,h3{margin:0}
+.h2{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:clamp(36px,4.4vw,56px);line-height:1;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 26px;font-weight:700;font-size:16px;text-transform:uppercase;letter-spacing:.04em;text-decoration:none;border:0;cursor:pointer}
+.btn-red{background:var(--red);color:#fff}.btn-red:hover{background:#A9262F;color:#fff}
+.btn-line{border:2px solid var(--ink);color:var(--ink);background:transparent}.btn-line:hover{background:var(--ink);color:#fff}
+.sec-head{display:flex;flex-wrap:wrap;gap:16px 48px;align-items:flex-end;justify-content:space-between}
+.sec-head p{margin:0;font-size:17px;line-height:1.55;color:var(--muted);max-width:520px}
+
+/* top bar + header */
+.topbar{background:var(--ink);color:#D8D8D8;font-size:14px}
+.topbar .wrap{padding-top:9px;padding-bottom:9px;display:flex;flex-wrap:wrap;gap:6px 28px;justify-content:space-between;align-items:center}
+.topbar a{color:#fff;text-decoration:none}
+.topbar .links{display:flex;flex-wrap:wrap;gap:6px 24px}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+header nav{display:flex;flex-wrap:wrap;gap:12px 40px;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px}
+header .logo img{height:62px;width:auto}
+header .menu{display:flex;flex-wrap:wrap;gap:4px 30px;font-size:16px;font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+header .menu a{text-decoration:none;padding:12px 0}
+header .btn{height:48px;font-size:15px;padding:0 22px}
+
+/* hero */
+.hero .wrap{padding-top:48px;padding-bottom:56px;display:flex;flex-wrap:wrap;align-items:stretch;row-gap:32px}
+.hero-text{flex:1 1 440px;min-width:0;padding-right:48px;display:flex;flex-direction:column;gap:28px;justify-content:space-between}
+.hero-text .top{display:flex;flex-direction:column;gap:20px}
+.hero h1{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:clamp(36px,3.8vw,52px);line-height:1;text-transform:uppercase}
+.hero-text p{margin:0;font-size:18px;line-height:1.55;color:var(--muted);max-width:480px}
+.hero .btns{display:flex;flex-wrap:wrap;gap:12px}
+.hero-photo{flex:999 1 520px;min-width:0;height:440px;background:var(--photo);position:relative;overflow:hidden;display:flex;align-items:flex-end}
+.hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%}
+.badge{position:relative;background:var(--red);color:#fff;padding:22px 28px;display:flex;flex-direction:column;gap:2px;max-width:320px}
+.badge strong{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:26px;text-transform:uppercase;line-height:1.05}
+.badge span{font-size:15px}
+
+/* products */
+#produits{background:var(--bg2);border-top:1px solid var(--line)}
+#produits .wrap{padding-top:88px;padding-bottom:88px;display:flex;flex-direction:column;gap:36px}
+.prod{display:flex;flex-wrap:wrap;background:#fff;border:1px solid var(--line)}
+.prod-main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column}
+.prod-photo{aspect-ratio:16/10;background:var(--photo);position:relative;overflow:hidden}
+.prod-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.prod-body{padding:32px;display:flex;flex-direction:column;gap:14px}
+.prod-body h3{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:34px;text-transform:uppercase;line-height:1}
+.prod-body p{margin:0;font-size:17px;line-height:1.6;color:var(--muted);max-width:640px}
+.prod-body .uses{font-size:15px;color:var(--ink)}
+.prod-body a{align-self:flex-start;margin-top:6px;color:var(--red);font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:15px;padding:10px 0}
+.prod-list{flex:1 1 320px;min-width:0;list-style:none;margin:0;padding:0;border-left:1px solid var(--line);display:flex;flex-direction:column}
+.prod-list li{border-bottom:1px solid var(--line)}
+.prod-list button{width:100%;min-height:76px;padding:18px 24px;border:0;border-left:4px solid transparent;background:#fff;display:flex;justify-content:space-between;align-items:center;gap:16px;text-align:left;cursor:pointer;color:var(--ink)}
+.prod-list button:hover{background:#FAFAF8}
+.prod-list button[aria-pressed="true"]{border-left-color:var(--red);background:#FBF1F1}
+.prod-list .n{display:flex;flex-direction:column;gap:2px}
+.prod-list .n b{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:22px;text-transform:uppercase}
+.prod-list .n span{font-size:14px;color:var(--soft)}
+.prod-list .arr{font-size:20px;color:var(--red)}
+
+/* projects */
+#realisations .wrap{padding-top:96px;padding-bottom:24px;display:flex;flex-direction:column;gap:36px}
+.proj{display:flex;flex-wrap:wrap;gap:20px}
+.proj figure{margin:0;display:flex;flex-direction:column;gap:12px}
+.proj .big{flex:999 1 560px;min-width:0}
+.proj .big img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.proj .side{flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:20px}
+.proj .side img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.proj figcaption{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;justify-content:space-between;border-top:2px solid var(--ink);padding-top:10px}
+.proj figcaption b{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:21px;text-transform:uppercase}
+.proj .big figcaption b{font-size:24px}
+.proj figcaption span{font-size:14px;font-weight:600;color:var(--red);text-transform:uppercase;letter-spacing:.05em}
+
+/* company */
+#entreprise .wrap{padding-top:96px;padding-bottom:96px;display:flex;flex-wrap:wrap;gap:56px;align-items:center}
+.co-photo{flex:1 1 460px;min-width:0;aspect-ratio:4/3;background:var(--photo);position:relative;overflow:hidden}
+.co-photo .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.co-photo .lg{position:absolute;right:4%;bottom:5%;width:36%;height:auto;opacity:.9}
+.co-text{flex:1 1 460px;min-width:0;display:flex;flex-direction:column;gap:22px}
+.co-text p{margin:0;font-size:18px;line-height:1.65;color:#333}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));border-top:2px solid var(--ink);margin-top:10px}
+.facts div{padding:18px 20px 18px 0;border-bottom:1px solid var(--line)}
+.facts b{font-weight:700}.facts span{font-size:15px;color:var(--soft)}
+
+/* africa */
+#afrique{background:var(--ink);color:#fff}
+#afrique .wrap{padding-top:96px;padding-bottom:96px;display:flex;flex-direction:column;gap:56px}
+#afrique .head{display:flex;flex-wrap:wrap;gap:24px 64px;align-items:flex-end;justify-content:space-between}
+#afrique h2{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:clamp(40px,5.4vw,72px);line-height:.95;text-transform:uppercase;max-width:760px}
+#afrique h2 span{color:#E2555E}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:40px}
+.cols div{display:flex;flex-direction:column;gap:10px}
+.cols b{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:26px;text-transform:uppercase}
+.cols p{margin:0;font-size:17px;line-height:1.6;color:#CFCFCF}
+
+/* who */
+.who{border-bottom:1px solid var(--line)}
+.who .wrap{padding-top:72px;padding-bottom:72px;display:flex;flex-wrap:wrap;gap:24px 64px;align-items:baseline}
+.who h2{flex:0 1 260px;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:34px;line-height:1;text-transform:uppercase}
+.who p{margin:0;flex:1 1 600px;font-size:clamp(22px,2.4vw,30px);line-height:1.4}
+
+/* contact */
+#contact .wrap{padding-top:96px;padding-bottom:96px;display:flex;flex-wrap:wrap;gap:56px}
+.ct-info{flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:22px}
+.ct-info>p{margin:0;font-size:18px;line-height:1.6;color:#333}
+.ct-list{display:flex;flex-direction:column;border-top:2px solid var(--ink);margin-top:8px}
+.ct-list>*{display:flex;justify-content:space-between;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.ct-list b{font-weight:700}
+.ct-form{flex:999 1 560px;min-width:0;background:var(--bg2);padding:40px}
+.ct-form form{display:flex;flex-direction:column;gap:18px}
+.ct-form .note{margin:0;font-size:14px;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.ct-form label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
+.ct-form input,.ct-form textarea{height:50px;border:1px solid #BDBDB8;background:#fff;padding:0 14px;font-size:16px;color:var(--ink);border-radius:0}
+.ct-form textarea{height:auto;padding:12px 14px;resize:vertical}
+.ct-form input[type=file]{height:auto;border-style:dashed;border-color:#9A9A95;padding:12px 14px;font-size:15px;cursor:pointer}
+.ct-form .req{color:var(--red)}
+.ct-form small{font-weight:400;font-size:13px;color:var(--soft)}
+.ct-form button{align-self:flex-start;height:56px;padding:0 36px}
+.ct-form .err{margin:0;font-size:14px;color:var(--red);font-weight:600}
+.thanks{display:none;flex-direction:column;gap:12px;padding:32px 0}
+.thanks h3{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:34px;text-transform:uppercase}
+.thanks p{margin:0;font-size:17px;line-height:1.6;color:#333}
+.sent .thanks{display:flex}.sent form{display:none}
+
+/* footer */
+footer{background:var(--ink);color:#BDBDBD}
+footer .wrap{padding-top:48px;padding-bottom:28px;display:flex;flex-direction:column;gap:32px}
+footer .row{display:flex;flex-wrap:wrap;gap:32px 64px;justify-content:space-between;align-items:flex-start}
+footer .lgbox{background:#fff;padding:10px 14px}
+footer .lgbox img{height:54px;width:auto}
+footer .fl{display:flex;flex-wrap:wrap;gap:10px 36px;font-size:15px}
+footer .fl a{color:#fff;text-decoration:none}
+footer .bot{border-top:1px solid #2E2E2E;padding-top:20px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font-size:14px}
+
+@media (max-width:720px){
+  header{position:static}
+  .hero-text{padding-right:0}
+  .hero-photo{height:300px}
+  .prod-list{border-left:0;border-top:1px solid var(--line)}
+  .ct-form{padding:24px}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="wrap">
+<span>Livraison et support technique dans toute l'Afrique</span>
+<div class="links">
+<a href="https://wa.me/221000000000">WhatsApp +221 [XX XXX XX XX]</a>
+<a href="mailto:contact@mtsenegal.com">contact@mtsenegal.com</a>
+</div>
+</div></div>
+
+<header><nav class="wrap" aria-label="Navigation principale">
+<a class="logo" href="#top" aria-label="MT Senegal — accueil"><img src="images/logo.png" alt="MT Senegal — Prefabricated Building Solutions"></a>
+<div class="menu">
+<a href="#produits">Produits</a>
+<a href="#realisations">Réalisations</a>
+<a href="#entreprise">L'entreprise</a>
+<a href="#afrique">Livraison &amp; support</a>
+<a href="#contact">Contact</a>
+</div>
+<a class="btn btn-red" href="#contact">Demander un devis</a>
+</nav></header>
+
+<main>
+<section id="top" class="hero"><div class="wrap">
+<div class="hero-text">
+<div class="top">
+<h1>Bâtiments préfabriqués et conteneurs, livrés montés.</h1>
+<p>Bureaux, logements de chantier, sanitaires et hangars métalliques. Nous fabriquons, livrons et installons au Sénégal et partout en Afrique.</p>
+</div>
+<div class="btns">
+<a class="btn btn-red" href="#contact">Demander un devis</a>
+<a class="btn btn-line" href="#produits">Voir nos produits<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+</div>
+</div>
+<div class="hero-photo">
+<img src="images/projet-2.webp" alt="Bâtiment préfabriqué à deux niveaux livré et installé sur site">
+<div class="badge"><strong>Livraison dans toute l'Afrique</strong><span>Transport, montage et service après-vente</span></div>
+</div>
+</div></section>
+
+<section id="produits"><div class="wrap">
+<div class="sec-head">
+<h2 class="h2">Nos produits</h2>
+<p>Modèles standards disponibles rapidement, ou plans sur mesure selon votre site et votre usage.</p>
+</div>
+<div class="prod">
+<div class="prod-main">
+<div class="prod-photo"><img id="p-img" src="images/conteneur-bureau.webp" alt="Conteneurs bureau"></div>
+<div class="prod-body">
+<h3 id="p-name">Conteneurs bureau</h3>
+<p id="p-desc">Modules équipés de portes et fenêtres, câblés et livrés prêts à l'emploi. Combinables entre eux pour agrandir l'espace.</p>
+<p class="uses"><strong>Usages :</strong> <span id="p-uses">bureaux de chantier, accueil, salles de réunion</span></p>
+<a href="#contact">Demander un prix pour ce modèle →</a>
+</div>
+</div>
+<ul class="prod-list" id="p-list"></ul>
+</div>
+</div></section>
+
+<section id="realisations"><div class="wrap">
+<div class="sec-head">
+<h2 class="h2">Réalisations</h2>
+<p>Quelques projets livrés et installés par nos équipes sur le continent.</p>
+</div>
+<div class="proj">
+<figure class="big">
+<img src="images/projet-2.webp" alt="Bâtiment préfabriqué à deux niveaux avec bloc sanitaire" loading="lazy">
+<figcaption><b>Bâtiment R+1 et bloc sanitaire</b><span>[Pays]</span></figcaption>
+</figure>
+<div class="side">
+<figure>
+<img src="images/projet-3.jpg" alt="Vue aérienne d'une base vie de chantier" loading="lazy">
+<figcaption><b>Base vie de chantier</b><span>[Pays]</span></figcaption>
+</figure>
+<figure>
+<img src="images/projet-1.webp" alt="Ensemble de modules bureaux, chambres et sanitaires" loading="lazy">
+<figcaption><b>Ensemble modulaire</b><span>[Pays]</span></figcaption>
+</figure>
+</div>
+</div>
+</div></section>
+
+<section id="entreprise"><div class="wrap">
+<div class="co-photo">
+<img class="ph" src="images/equipe-montage.jpg" alt="Équipe MT Senegal en cours de montage d'un bâtiment modulaire" loading="lazy">
+<img class="lg" src="images/logo-transparent.png" alt="" aria-hidden="true">
+</div>
+<div class="co-text">
+<h2 class="h2">Votre partenaire préfabriqué en Afrique</h2>
+<p>MT Senegal accompagne les entreprises de construction, les sociétés minières, les ONG et les administrations qui ont besoin de bâtiments fonctionnels, rapidement et sans gros œuvre.</p>
+<p>De l'étude du besoin jusqu'au montage, un seul interlocuteur suit votre dossier. Nos équipes restent disponibles après l'installation pour l'entretien, les pièces et les extensions.</p>
+<div class="facts">
+<div><b>Vente &amp; location</b><br><span>Courte ou longue durée</span></div>
+<div><b>Plans sur mesure</b><br><span>Un ou deux niveaux</span></div>
+<div><b>Montage sur site</b><br><span>Par nos propres équipes</span></div>
+<div><b>Démontable</b><br><span>Réutilisable et extensible</span></div>
+</div>
+</div>
+</div></section>
+
+<section id="afrique"><div class="wrap">
+<div class="head">
+<h2>Livrés partout en Afrique.<br><span>Suivis après la livraison.</span></h2>
+<a class="btn btn-red" href="#contact">Étudier mon projet</a>
+</div>
+<div class="cols">
+<div><b>Livraison</b><p>Expédition par route et par mer depuis Dakar vers l'ensemble du continent. Nous organisons le transport et les formalités jusqu'à votre site.</p></div>
+<div><b>Installation</b><p>Nos techniciens se déplacent pour le montage, les raccordements électriques et sanitaires, et la remise des clés.</p></div>
+<div><b>Support</b><p>Une assistance technique joignable par téléphone et WhatsApp, avec pièces de rechange, maintenance et extensions sur demande.</p></div>
+</div>
+</div></section>
+
+<section class="who"><div class="wrap">
+<h2>Pour qui ?</h2>
+<p>Entreprises de BTP · Sites miniers et énergétiques · ONG et organisations internationales · Écoles et centres de santé · Industrie et logistique · Collectivités et administrations</p>
+</div></section>
+
+<section id="contact"><div class="wrap">
+<div class="ct-info">
+<h2 class="h2">Demandez votre devis</h2>
+<p>Dites-nous ce dont vous avez besoin et où. Nous revenons vers vous avec une proposition chiffrée.</p>
+<div class="ct-list">
+<a href="https://wa.me/221000000000"><b>WhatsApp</b><span>+221 [XX XXX XX XX]</span></a>
+<a href="tel:+221000000000"><b>Téléphone</b><span>+221 [XX XXX XX XX]</span></a>
+<a href="mailto:contact@mtsenegal.com"><b>E-mail</b><span>contact@mtsenegal.com</span></a>
+<div><b>Adresse</b><span style="text-align:right">[Adresse], Dakar, Sénégal</span></div>
+</div>
+</div>
+<div class="ct-form" id="ct-form">
+<div class="thanks" role="status">
+<h3>Merci, c'est envoyé.</h3>
+<p>Notre équipe commerciale vous recontacte très rapidement.</p>
+</div>
+<form id="devis-form" novalidate>
+<p class="note">Les champs marqués d'un astérisque (<span class="req">*</span>) sont obligatoires.</p>
+<div class="grid2">
+<label>Nom<input type="text" name="nom" placeholder="Votre nom" autocomplete="family-name"></label>
+<label>Prénom<input type="text" name="prenom" placeholder="Votre prénom" autocomplete="given-name"></label>
+<label>Société<input type="text" name="societe" placeholder="Nom de votre société" autocomplete="organization"></label>
+<label>Code postal<input type="text" name="code_postal" placeholder="Votre code postal" autocomplete="postal-code"></label>
+<label><span>Téléphone <span class="req">*</span></span><input type="tel" name="telephone" required placeholder="Numéro de téléphone" autocomplete="tel"></label>
+<label><span>E-mail <span class="req">*</span></span><input type="email" name="email" required placeholder="Votre e-mail" autocomplete="email"></label>
+</div>
+<label><span>Demande <span class="req">*</span></span><textarea name="demande" rows="6" required placeholder="Votre demande"></textarea></label>
+<label><span>Ajouter un fichier <small>(formats : PDF, JPG, PNG, DOCX · max. 20 Mo)</small></span><input type="file" name="fichier" accept=".pdf,.jpg,.jpeg,.png,.docx"></label>
+<p class="err" id="form-err" hidden></p>
+<button class="btn btn-red" type="submit">Envoyer la demande</button>
+</form>
+</div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+<div class="row">
+<div class="lgbox"><img src="images/logo.png" alt="MT Senegal"></div>
+<div class="fl">
+<a href="#produits">Produits</a>
+<a href="#realisations">Réalisations</a>
+<a href="#entreprise">L'entreprise</a>
+<a href="#afrique">Livraison &amp; support</a>
+<a href="#contact">Contact</a>
+</div>
+</div>
+<div class="bot"><span>© 2026 MT Senegal</span><span>Mentions légales · Confidentialité</span></div>
+</div></footer>
+
+<script>
+(function(){
+  var P=[
+    {name:"Conteneurs bureau",short:"Prêts à poser",img:"conteneur-bureau.webp",desc:"Modules équipés de portes et fenêtres, câblés et livrés prêts à l'emploi. Combinables entre eux pour agrandir l'espace.",uses:"bureaux de chantier, accueil, salles de réunion"},
+    {name:"Conteneurs vestiaires",short:"Vestiaires et rangement",img:"conteneur-vestiaire.webp",desc:"Modules vestiaires robustes pour le personnel, installés directement sur site, seuls ou accolés à d'autres unités.",uses:"chantiers, sites industriels, installations sportives"},
+    {name:"Bâtiments préfabriqués",short:"Un ou deux niveaux",img:"projet-2.webp",desc:"Structure en acier et panneaux sandwich isolés. Bureaux, logements, salles de classe ou postes de santé, aménagés selon vos plans.",uses:"bureaux, écoles, cliniques, logements"},
+    {name:"Bases vie",short:"Hébergement d'équipes",img:"projet-3.jpg",desc:"Chambres, réfectoires, sanitaires et espaces communs pour équipes en chantier ou sur site isolé.",uses:"BTP, mines, énergie, projets humanitaires"},
+    {name:"Blocs sanitaires",short:"Douches, WC, vestiaires",img:"bloc-sanitaire.webp",desc:"Unités sanitaires prêtes à raccorder, avec options de réservoir d'eau pour les sites sans réseau.",uses:"chantiers, camps, événements, écoles"},
+    {name:"Hangars métalliques",short:"Stockage et ateliers",img:"hangar.webp",desc:"Structures acier à grande portée pour entrepôts, ateliers et abris de matériel.",uses:"logistique, industrie, agriculture"},
+    {name:"Postes de garde",short:"Guérites et cabines",img:"poste-de-garde.webp",desc:"Cabines compactes pour le contrôle d'accès et la sécurité des sites.",uses:"entrées de site, parkings, zones industrielles"}
+  ];
+  var list=document.getElementById('p-list'),img=document.getElementById('p-img'),
+      nm=document.getElementById('p-name'),ds=document.getElementById('p-desc'),us=document.getElementById('p-uses');
+  P.forEach(function(p){var i=new Image();i.src='images/'+p.img;});
+  function show(i){
+    var p=P[i];img.src='images/'+p.img;img.alt=p.name;nm.textContent=p.name;ds.textContent=p.desc;us.textContent=p.uses;
+    Array.prototype.forEach.call(list.querySelectorAll('button'),function(b,j){b.setAttribute('aria-pressed',j===i?'true':'false');});
+  }
+  P.forEach(function(p,i){
+    var li=document.createElement('li'),b=document.createElement('button');
+    b.type='button';b.setAttribute('aria-pressed',i===0?'true':'false');
+    b.innerHTML='<span class="n"><b></b><span></span></span><span class="arr" aria-hidden="true">→</span>';
+    b.querySelector('b').textContent=p.name;b.querySelector('.n span').textContent=p.short;
+    b.addEventListener('click',function(){show(i);});
+    li.appendChild(b);list.appendChild(li);
+  });
+
+  // Formulaire : prototype — aucun envoi réel. Brancher ici un service (Formspree, Web3Forms, backend…).
+  var f=document.getElementById('devis-form'),err=document.getElementById('form-err');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var file=f.fichier.files[0];
+    if(!f.checkValidity()){err.textContent="Merci de remplir le téléphone, l'e-mail (valide) et votre demande.";err.hidden=false;f.reportValidity();return;}
+    if(file&&file.size>20*1024*1024){err.textContent="Le fichier dépasse 20 Mo.";err.hidden=false;return;}
+    err.hidden=true;document.getElementById('ct-form').classList.add('sent');
+  });
+})();
+</script>
+</body>
+</html>
