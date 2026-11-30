@@ -74,7 +74,7 @@ body{margin:0}
 <div style="display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px">
 <template data-scfor list="{{ g.items }}" as="it" hint-placeholder-count="5">
 <button type="button" onClick="{{ it.pick }}" aria-label="Afficher la photo {{ it.n }}" aria-pressed="{{ it.pressed }}" style="flex: 0 0 calc((100% - 30px) / 4); aspect-ratio: 4 / 3; padding: 0; border: 0; outline: 3px solid {{ it.ring }}; outline-offset: -3px; position: relative; overflow: hidden; background: #E4E4E1; cursor: pointer">
-<template data-scif value="{{ it.hasSrc }}" hint-placeholder-val="{{ true }}"><img src="{{ it.src }}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: {{ it.fit }}; background: #FFFFFF"></template>
+<template data-scif value="{{ it.hasSrc }}" hint-placeholder-val="{{ true }}"><img src="{{ it.th }}" loading="lazy" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: {{ it.fit }}; background: #FFFFFF"></template>
 <template data-scif value="{{ it.noSrc }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #555555; padding: 6px; text-align: center">{{ it.ph }}</span></template>
 </button>
 </template>
@@ -586,18 +586,88 @@ class Component extends DCLogic {
     const tab = hasTabs && d.types.indexOf(s.tab) >= 0 ? s.tab : "Tous";
     const list = tab === "Tous" ? d.models : d.models.filter((m) => m.type === tab);
     const tabNames = ["Tous"].concat(d.types);
-    // Galerie : photos du produit puis plans des modèles (sur le site, la liste vient de la médiathèque WordPress)
-    const extra = { "bases-vie": [{ src: "projet-1.webp", alt: "Ensemble modulaire" }, { src: "equipe-montage.jpg", alt: "Montage d'une base vie" }], batiments: [{ src: "equipe-montage.jpg", alt: "Montage d'un bâtiment modulaire" }] };
-    const gItems = [{ src: d.photo, alt: d.name, fit: "cover" }].concat((extra[key] || []).map((x) => Object.assign({ fit: "cover" }, x)))
-      .concat([{ ph: "Photo : vue intérieure" }])
-      .concat(d.models.slice(0, 4).map((m) => ({ src: m.plan, alt: "Plan " + m.ref, fit: "contain" })));
-    if (!d.models.length) gItems.push({ ph: "Photo : chantier en cours" });
+    // Galerie : photos uniquement (les plans restent dans « Modèles et plans »). Sur le site, la liste vient de la médiathèque WordPress.
+    const extra = {
+      "vestiaires": [
+        { src: "vestiaires-01.webp", th: "vestiaires-01-t.webp", alt: "Conteneur vestiaire — photo 1" },
+        { src: "vestiaires-02.webp", th: "vestiaires-02-t.webp", alt: "Conteneur vestiaire — photo 2" },
+        { src: "vestiaires-03.webp", th: "vestiaires-03-t.webp", alt: "Conteneur vestiaire — photo 3" },
+        { src: "vestiaires-04.webp", th: "vestiaires-04-t.webp", alt: "Conteneur vestiaire — photo 4" },
+        { src: "vestiaires-05.webp", th: "vestiaires-05-t.webp", alt: "Conteneur vestiaire — photo 5" },
+        { src: "vestiaires-06.webp", th: "vestiaires-06-t.webp", alt: "Conteneur vestiaire — photo 6" },
+        { src: "vestiaires-07.webp", th: "vestiaires-07-t.webp", alt: "Conteneur vestiaire — photo 7" },
+        { src: "vestiaires-08.webp", th: "vestiaires-08-t.webp", alt: "Conteneur vestiaire — photo 8" },
+        { src: "vestiaires-09.webp", th: "vestiaires-09-t.webp", alt: "Conteneur vestiaire — photo 9" },
+        { src: "vestiaires-10.webp", th: "vestiaires-10-t.webp", alt: "Conteneur vestiaire — photo 10" },
+        { src: "vestiaires-11.webp", th: "vestiaires-11-t.webp", alt: "Conteneur vestiaire — photo 11" },
+        { src: "vestiaires-12.webp", th: "vestiaires-12-t.webp", alt: "Conteneur vestiaire — photo 12" },
+        { src: "vestiaires-13.webp", th: "vestiaires-13-t.webp", alt: "Conteneur vestiaire — photo 13" },
+        { src: "vestiaires-14.webp", th: "vestiaires-14-t.webp", alt: "Conteneur vestiaire — photo 14" },
+        { src: "vestiaires-15.webp", th: "vestiaires-15-t.webp", alt: "Conteneur vestiaire — photo 15" }
+      ],
+      "bureau": [
+        { src: "bureau-01.webp", th: "bureau-01-t.webp", alt: "Conteneur bureau — photo 1" },
+        { src: "bureau-02.webp", th: "bureau-02-t.webp", alt: "Conteneur bureau — photo 2" },
+        { src: "bureau-03.webp", th: "bureau-03-t.webp", alt: "Conteneur bureau — photo 3" },
+        { src: "bureau-04.webp", th: "bureau-04-t.webp", alt: "Conteneur bureau — photo 4" },
+        { src: "bureau-05.webp", th: "bureau-05-t.webp", alt: "Conteneur bureau — photo 5" },
+        { src: "bureau-06.webp", th: "bureau-06-t.webp", alt: "Conteneur bureau — photo 6" },
+        { src: "bureau-07.webp", th: "bureau-07-t.webp", alt: "Conteneur bureau — photo 7" },
+        { src: "bureau-08.webp", th: "bureau-08-t.webp", alt: "Conteneur bureau — photo 8" },
+        { src: "bureau-09.webp", th: "bureau-09-t.webp", alt: "Conteneur bureau — photo 9" },
+        { src: "bureau-10.webp", th: "bureau-10-t.webp", alt: "Conteneur bureau — photo 10" },
+        { src: "bureau-11.webp", th: "bureau-11-t.webp", alt: "Conteneur bureau — photo 11" },
+        { src: "bureau-12.webp", th: "bureau-12-t.webp", alt: "Conteneur bureau — photo 12" },
+        { src: "bureau-13.webp", th: "bureau-13-t.webp", alt: "Conteneur bureau — photo 13" },
+        { src: "bureau-14.webp", th: "bureau-14-t.webp", alt: "Conteneur bureau — photo 14" },
+        { src: "bureau-15.webp", th: "bureau-15-t.webp", alt: "Conteneur bureau — photo 15" },
+        { src: "bureau-16.webp", th: "bureau-16-t.webp", alt: "Conteneur bureau — photo 16" },
+        { src: "bureau-17.webp", th: "bureau-17-t.webp", alt: "Conteneur bureau — photo 17" },
+        { src: "bureau-18.webp", th: "bureau-18-t.webp", alt: "Conteneur bureau — photo 18" },
+        { src: "bureau-19.webp", th: "bureau-19-t.webp", alt: "Conteneur bureau — photo 19" },
+        { src: "bureau-20.webp", th: "bureau-20-t.webp", alt: "Conteneur bureau — photo 20" },
+        { src: "bureau-21.webp", th: "bureau-21-t.webp", alt: "Conteneur bureau — photo 21" },
+        { src: "bureau-22.webp", th: "bureau-22-t.webp", alt: "Conteneur bureau — photo 22" },
+        { src: "bureau-23.webp", th: "bureau-23-t.webp", alt: "Conteneur bureau — photo 23" }
+      ],
+      "postes-de-garde": [
+        { src: "postes-de-garde-01.webp", th: "postes-de-garde-01-t.webp", alt: "Poste de garde — photo 1" },
+        { src: "postes-de-garde-02.webp", th: "postes-de-garde-02-t.webp", alt: "Poste de garde — photo 2" },
+        { src: "postes-de-garde-03.webp", th: "postes-de-garde-03-t.webp", alt: "Poste de garde — photo 3" },
+        { src: "postes-de-garde-04.webp", th: "postes-de-garde-04-t.webp", alt: "Poste de garde — photo 4" },
+        { src: "postes-de-garde-05.webp", th: "postes-de-garde-05-t.webp", alt: "Poste de garde — photo 5" },
+        { src: "postes-de-garde-06.webp", th: "postes-de-garde-06-t.webp", alt: "Poste de garde — photo 6" },
+        { src: "postes-de-garde-07.webp", th: "postes-de-garde-07-t.webp", alt: "Poste de garde — photo 7" },
+        { src: "postes-de-garde-08.webp", th: "postes-de-garde-08-t.webp", alt: "Poste de garde — photo 8" },
+        { src: "postes-de-garde-09.webp", th: "postes-de-garde-09-t.webp", alt: "Poste de garde — photo 9" },
+        { src: "postes-de-garde-10.webp", th: "postes-de-garde-10-t.webp", alt: "Poste de garde — photo 10" },
+        { src: "postes-de-garde-11.webp", th: "postes-de-garde-11-t.webp", alt: "Poste de garde — photo 11" },
+        { src: "postes-de-garde-12.webp", th: "postes-de-garde-12-t.webp", alt: "Poste de garde — photo 12" },
+        { src: "postes-de-garde-13.webp", th: "postes-de-garde-13-t.webp", alt: "Poste de garde — photo 13" }
+      ],
+      "sanitaires": [
+        { src: "sanitaires-01.webp", th: "sanitaires-01-t.webp", alt: "Bloc sanitaire — photo 1" },
+        { src: "sanitaires-02.webp", th: "sanitaires-02-t.webp", alt: "Bloc sanitaire — photo 2" },
+        { src: "sanitaires-03.webp", th: "sanitaires-03-t.webp", alt: "Bloc sanitaire — photo 3" },
+        { src: "sanitaires-04.webp", th: "sanitaires-04-t.webp", alt: "Bloc sanitaire — photo 4" },
+        { src: "sanitaires-05.webp", th: "sanitaires-05-t.webp", alt: "Bloc sanitaire — photo 5" },
+        { src: "sanitaires-06.webp", th: "sanitaires-06-t.webp", alt: "Bloc sanitaire — photo 6" },
+        { src: "sanitaires-07.webp", th: "sanitaires-07-t.webp", alt: "Bloc sanitaire — photo 7" },
+        { src: "sanitaires-08.webp", th: "sanitaires-08-t.webp", alt: "Bloc sanitaire — photo 8" },
+        { src: "sanitaires-09.webp", th: "sanitaires-09-t.webp", alt: "Bloc sanitaire — photo 9" },
+        { src: "sanitaires-10.webp", th: "sanitaires-10-t.webp", alt: "Bloc sanitaire — photo 10" }
+      ],
+      "bases-vie": [{ src: "projet-1.webp", alt: "Ensemble modulaire" }, { src: "equipe-montage.jpg", alt: "Montage d'une base vie" }],
+      batiments: [{ src: "equipe-montage.jpg", alt: "Montage d'un bâtiment modulaire" }]
+    };
+    const gItems = [{ src: d.photo, alt: d.name, fit: "cover" }].concat((extra[key] || []).map((x) => Object.assign({ fit: "cover" }, x)));
+    if (gItems.length < 2) gItems.push({ ph: "Photos à venir" });
     const gN = gItems.length, gi = ((s.gi % gN) + gN) % gN;
     const gSrc = gItems.filter((x) => x.src);
     const mSrc = list.map((m) => ({ src: m.plan, alt: "Plan " + m.ref + " — " + m.title, fit: "contain" }));
     const lbList = s.lbSet === "m" ? mSrc : gSrc;
     const lN = Math.max(1, lbList.length), li = ((s.lbI % lN) + lN) % lN, lc = lbList[li] || {};
-    const deco = (x) => Object.assign({}, x, { hasSrc: !!x.src, noSrc: !x.src });
+    const deco = (x) => Object.assign({}, x, { hasSrc: !!x.src, noSrc: !x.src, th: x.th || x.src });
     return {
       g: {
         cur: deco(gItems[gi]), pos: gi + 1, count: gN,
