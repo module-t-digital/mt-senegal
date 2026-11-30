@@ -41,7 +41,16 @@
         if (typeof fn === "function") el.addEventListener(a.name.slice(2), function (e) { fn(e); });
         return;
       }
+      if (m) {
+        var v = lookup(m[1], scope);
+        if (typeof v === "boolean") {
+          if (v) el.setAttribute(a.name, ""); else el.removeAttribute(a.name);
+          if (a.name === "checked" || a.name === "selected" || a.name === "disabled") el[a.name] = v;
+          return;
+        }
+      }
       el.setAttribute(a.name, interp(a.value, scope));
+      if (a.name === "value" && "value" in el) el.value = interp(a.value, scope);
     });
     renderChildren(node.tagName === "TEMPLATE" ? node.content : node, scope, el);
     out.appendChild(el);
@@ -49,8 +58,10 @@
   var comp, tpl, root;
   function render() {
     var frag = document.createDocumentFragment();
+    var ae = document.activeElement, fid = ae && ae.id ? ae.id : null;
     renderChildren(tpl.content, comp.renderVals(), frag);
     root.replaceChildren(frag);
+    if (fid) { var f = document.getElementById(fid); if (f) f.focus(); }
   }
   document.addEventListener("DOMContentLoaded", function () {
     tpl = document.getElementById("dc-tpl"); root = document.getElementById("dc-root");

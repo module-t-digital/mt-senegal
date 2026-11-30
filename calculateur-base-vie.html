@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Calculateur de base vie — MT Senegal</title>
+<link rel="icon" type="image/png" href="logo-mt-senegal.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&amp;family=Barlow+Condensed:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+
+<script src="dc-lite.js"></script>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+
+<div style="font-family: Barlow, 'Helvetica Neue', Arial, sans-serif; color: #111111; background: #FFFFFF; width: 100%; font-size: 17px">
+
+
+<div style="font-family: Barlow, 'Helvetica Neue', Arial, sans-serif; color: #111111; width: 100%">
+<div style="background: #111111; color: #D8D8D8; font-size: 14px">
+<div style="max-width: 1280px; margin: 0 auto; padding: 9px 24px; display: flex; flex-wrap: wrap; gap: 6px 28px; justify-content: space-between; align-items: center">
+<span>Livraison et support technique dans toute l'Afrique</span>
+<div style="display: flex; flex-wrap: wrap; gap: 6px 24px">
+<a href="https://wa.me/221000000000" style="color: #FFFFFF; text-decoration: none">WhatsApp +221 [XX XXX XX XX]</a>
+<a href="mailto:contact@mtsenegal.com" style="color: #FFFFFF; text-decoration: none">contact@mtsenegal.com</a>
+</div>
+</div>
+</div>
+<header style="background: #FFFFFF; border-bottom: 1px solid #E4E4E1">
+<nav aria-label="Navigation principale" style="max-width: 1280px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; gap: 12px 40px; align-items: center; justify-content: space-between">
+<a href="index.html" aria-label="MT Senegal — accueil" style="display: block; line-height: 0">
+<img src="logo-mt-senegal.png" alt="MT Senegal — Prefabricated Building Solutions" style="height: 62px; width: auto">
+</a>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 30px; font-size: 16px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em">
+<a href="produits.html" style="color: #111111; text-decoration: none; padding: 12px 0; border-bottom: 2px solid transparent">Produits</a>
+<a href="realisations.html" style="color: #111111; text-decoration: none; padding: 12px 0; border-bottom: 2px solid transparent">Réalisations</a>
+<a href="entreprise.html" style="color: #111111; text-decoration: none; padding: 12px 0; border-bottom: 2px solid transparent">L'entreprise</a>
+<a href="livraison-support.html" style="color: #111111; text-decoration: none; padding: 12px 0; border-bottom: 2px solid transparent">Livraison &amp; support</a>
+<a href="calculateur-base-vie.html" style="color: #C5313A; text-decoration: none; padding: 12px 0; border-bottom: 2px solid #C5313A">Calculateur</a>
+<a href="contact.html" style="color: #111111; text-decoration: none; padding: 12px 0; border-bottom: 2px solid transparent">Contact</a>
+</div>
+<a href="contact.html" style="background: #C5313A; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 15px; text-transform: uppercase; letter-spacing: 0.04em; padding: 0 22px; height: 48px; display: inline-flex; align-items: center">Demander un devis</a>
+</nav>
+</header>
+</div>
+
+<section style="background: #FFFFFF">
+<div style="max-width: 1280px; margin: 0 auto; padding: 28px 24px; display: flex; flex-direction: column; gap: 24px">
+<nav aria-label="Fil d'Ariane" style="font-size: 14px; color: #555555; display: flex; flex-wrap: wrap; gap: 8px">
+<a href="index.html" style="color: #555555">Accueil</a><span aria-hidden="true">/</span><a href="produits.html" style="color: #555555">Produits</a><span aria-hidden="true">/</span><a href="bases-vie.html" style="color: #555555">Bases vie</a><span aria-hidden="true">/</span><span aria-current="page" style="color: #111111; font-weight: 600">Calculateur</span>
+</nav>
+<div style="display: flex; flex-wrap: wrap; gap: 20px 64px; align-items: flex-end; justify-content: space-between; padding-bottom: 48px">
+<h1 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(40px, 4.4vw, 60px); line-height: 1; text-transform: uppercase">Calculateur de base vie</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #333333; max-width: 620px">Indiquez votre effectif et vos besoins : nous calculons la composition de votre base vie, module par module. Recevez ensuite un devis sur cette base.</p>
+</div>
+</div>
+</section>
+<section style="background: #F4F4F2; border-top: 1px solid #E4E4E1">
+<div style="max-width: 1280px; margin: 0 auto; padding: 48px 24px 88px 24px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+
+<form onSubmit="{{ noop }}" style="flex: 1 1 380px; min-width: 0; background: #FFFFFF; padding: 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 26px">
+<h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 30px; line-height: 1; text-transform: uppercase">Votre chantier</h2>
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<label for="eff" style="font-weight: 700">Personnel sur chantier</label>
+<div style="display: flex; align-items: stretch">
+<button type="button" onClick="{{ decN }}" aria-label="Diminuer l'effectif" style="width: 48px; height: 48px; border: 1px solid #111111; background: #FFFFFF; font: inherit; font-size: 22px; font-weight: 700; cursor: pointer; color: #111111">−</button>
+<input id="eff" type="number" min="1" max="1000" value="{{ n }}" onChange="{{ setN }}" style="width: 96px; height: 48px; border: 1px solid #111111; border-left: 0; border-right: 0; text-align: center; font: inherit; font-size: 20px; font-weight: 700; color: #111111; box-sizing: border-box">
+<button type="button" onClick="{{ incN }}" aria-label="Augmenter l'effectif" style="width: 48px; height: 48px; border: 1px solid #111111; background: #FFFFFF; font: inherit; font-size: 22px; font-weight: 700; cursor: pointer; color: #111111">+</button>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<template data-scfor list="{{ presets }}" as="p" hint-placeholder-count="5">
+<button type="button" onClick="{{ p.pick }}" style="min-height: 36px; padding: 0 12px; border: 1px solid #D3D3CF; background: {{ p.bg }}; color: {{ p.fg }}; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">{{ p.v }}</button>
+</template>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<label for="bur" style="font-weight: 700">Personnel de bureau <span style="font-weight: 400; color: #555555">(encadrement, ingénieurs)</span></label>
+<div style="display: flex; align-items: stretch">
+<button type="button" onClick="{{ decB }}" aria-label="Diminuer le personnel de bureau" style="width: 48px; height: 48px; border: 1px solid #111111; background: #FFFFFF; font: inherit; font-size: 22px; font-weight: 700; cursor: pointer; color: #111111">−</button>
+<input id="bur" type="number" min="0" max="200" value="{{ b }}" onChange="{{ setB }}" style="width: 96px; height: 48px; border: 1px solid #111111; border-left: 0; border-right: 0; text-align: center; font: inherit; font-size: 20px; font-weight: 700; color: #111111; box-sizing: border-box">
+<button type="button" onClick="{{ incB }}" aria-label="Augmenter le personnel de bureau" style="width: 48px; height: 48px; border: 1px solid #111111; background: #FFFFFF; font: inherit; font-size: 22px; font-weight: 700; cursor: pointer; color: #111111">+</button>
+</div>
+</div>
+
+<fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 8px">
+<legend style="font-weight: 700; margin-bottom: 10px">Équipements</legend>
+<label style="display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 14px; border: 1px solid #D3D3CF; background: #FFFFFF; font-size: 16px; font-weight: 600; cursor: pointer"><input type="checkbox" checked="{{ refe }}" onChange="{{ tRefe }}" style="width: 20px; height: 20px; accent-color: #C5313A">Réfectoire</label>
+<label style="display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 14px; border: 1px solid #D3D3CF; background: #FFFFFF; font-size: 16px; font-weight: 600; cursor: pointer"><input type="checkbox" checked="{{ vest }}" onChange="{{ tVest }}" style="width: 20px; height: 20px; accent-color: #C5313A">Vestiaires</label>
+<label style="display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 14px; border: 1px solid #D3D3CF; background: #FFFFFF; font-size: 16px; font-weight: 600; cursor: pointer"><input type="checkbox" checked="{{ dou }}" onChange="{{ tDou }}" style="width: 20px; height: 20px; accent-color: #C5313A">Douches</label>
+<label style="display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 14px; border: 1px solid #D3D3CF; background: #FFFFFF; font-size: 16px; font-weight: 600; cursor: pointer"><input type="checkbox" checked="{{ reu }}" onChange="{{ tReu }}" style="width: 20px; height: 20px; accent-color: #C5313A">Salle de réunion</label>
+</fieldset>
+
+<label style="display: flex; flex-direction: column; gap: 8px; font-weight: 700">Pays du projet
+<select onChange="{{ setPays }}" style="height: 48px; border: 1px solid #111111; padding: 0 12px; font: inherit; font-size: 16px; background: #FFFFFF; color: #111111">
+<template data-scfor list="{{ paysList }}" as="o" hint-placeholder-count="7"><option value="{{ o.v }}" selected="{{ o.sel }}">{{ o.v }}</option></template>
+</select>
+</label>
+</form>
+
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<div style="background: #111111; color: #FFFFFF; padding: 28px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 48px; line-height: 1">{{ totMod }}</span><span style="font-size: 14px; color: #CFCFCF">modules</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 48px; line-height: 1">{{ totM2 }} m²</span><span style="font-size: 14px; color: #CFCFCF">surface totale</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 48px; line-height: 1; color: #E2555E">{{ cont }}</span><span style="font-size: 14px; color: #CFCFCF">conteneur(s) 40' en kit (estimation)</span></div>
+</div>
+
+<div style="background: #FFFFFF; display: flex; flex-direction: column">
+<template data-scfor list="{{ lines }}" as="l" hint-placeholder-count="5">
+<div style="display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; padding: 18px 22px; border-bottom: 1px solid #E4E4E1">
+<div style="width: 150px; aspect-ratio: 1184 / 813; position: relative; flex: none; border: 1px solid #E4E4E1"><img src="{{ l.plan }}" alt="Plan {{ l.ref }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain"></div>
+<div style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #555555">{{ l.fn }}</span>
+<span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 24px; line-height: 1.1"><span style="color: #C5313A">{{ l.ref }}</span> · {{ l.title }}</span>
+<span style="font-size: 14px; color: #555555">{{ l.why }}</span>
+</div>
+<span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 40px; line-height: 1; min-width: 64px; text-align: right">× {{ l.q }}</span>
+</div>
+</template>
+<template data-scif value="{{ empty }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 22px; color: #555555">Sélectionnez au moins un équipement.</p></template>
+</div>
+<p style="margin: 0; font-size: 13px; line-height: 1.5; color: #555555">Pré-dimensionnement indicatif : 1 WC pour 20 personnes, 1 douche pour 10 personnes sur chantier, 1 casier par personne, réfectoire en 2 services, 4 postes par module bureau. La composition finale et l'implantation sont validées par notre bureau d'études.</p>
+
+<template data-scif value="{{ showForm }}" hint-placeholder-val="{{ false }}">
+<div id="devis-calc" style="background: #FFFFFF; padding: 32px; display: flex; flex-direction: column; gap: 16px; border-top: 4px solid #C5313A">
+<template data-scif value="{{ sent }}" hint-placeholder-val="{{ false }}"><h3 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 30px; text-transform: uppercase">Merci, votre demande est envoyée.</h3><p style="margin: 0; color: #333333">Notre équipe vous recontacte avec un plan d'implantation et un devis.</p></template>
+<template data-scif value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+<form onSubmit="{{ submit }}" style="display: flex; flex-direction: column; gap: 16px">
+<h3 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 30px; line-height: 1; text-transform: uppercase">Recevoir le devis de cette base vie</h3>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Nom<input type="text" style="height: 48px; border: 1px solid #BDBDB8; padding: 0 14px; font: inherit; font-size: 16px"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Société<input type="text" style="height: 48px; border: 1px solid #BDBDB8; padding: 0 14px; font: inherit; font-size: 16px"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600"><span>Téléphone <span style="color: #C5313A">*</span></span><input type="tel" required="" style="height: 48px; border: 1px solid #BDBDB8; padding: 0 14px; font: inherit; font-size: 16px"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600"><span>E-mail <span style="color: #C5313A">*</span></span><input type="email" required="" style="height: 48px; border: 1px solid #BDBDB8; padding: 0 14px; font: inherit; font-size: 16px"></label>
+</div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Demande (pré-remplie, modifiable)<textarea rows="8" style="border: 1px solid #BDBDB8; padding: 12px 14px; font: inherit; font-size: 15px; resize: vertical">{{ summary }}</textarea></label>
+<button type="submit" style="align-self: flex-start; height: 56px; padding: 0 32px; border: 0; background: #C5313A; color: #FFFFFF; font: inherit; font-size: 16px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; cursor: pointer">Envoyer la demande</button>
+</form>
+</template>
+</div>
+</template>
+<template data-scif value="{{ hideForm }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="#devis-calc" onClick="{{ open }}" style="background: #C5313A; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 16px; text-transform: uppercase; letter-spacing: 0.04em; padding: 0 26px; height: 54px; display: inline-flex; align-items: center">Recevoir un devis pour cette base vie</a>
+<a href="{{ wa }}" style="border: 2px solid #111111; color: #111111; text-decoration: none; font-weight: 700; font-size: 16px; text-transform: uppercase; letter-spacing: 0.04em; padding: 0 22px; height: 54px; box-sizing: border-box; display: inline-flex; align-items: center">Envoyer sur WhatsApp</a>
+</div>
+</template>
+</div>
+</div>
+</section>
+
+
+<footer style="font-family: Barlow, 'Helvetica Neue', Arial, sans-serif; background: #111111; color: #BDBDBD; width: 100%">
+<div style="max-width: 1280px; margin: 0 auto; padding: 56px 24px 28px; display: flex; flex-direction: column; gap: 36px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 16px; align-items: flex-start">
+<div style="background: #FFFFFF; padding: 10px 14px; line-height: 0"><img src="logo-mt-senegal.png" alt="MT Senegal" style="height: 54px; width: auto"></div>
+<p style="margin: 0; font-size: 15px; line-height: 1.6">Bâtiments préfabriqués et conteneurs modulaires, livrés et installés au Sénégal et dans toute l'Afrique.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; font-size: 15px">
+<span style="color: #FFFFFF; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; font-size: 14px">Produits</span>
+<a href="conteneurs-bureau.html" style="color: #BDBDBD; text-decoration: none">Conteneurs bureau</a>
+<a href="conteneurs-vestiaires.html" style="color: #BDBDBD; text-decoration: none">Conteneurs vestiaires</a>
+<a href="blocs-sanitaires.html" style="color: #BDBDBD; text-decoration: none">Blocs sanitaires</a>
+<a href="bases-vie.html" style="color: #BDBDBD; text-decoration: none">Bases vie</a>
+<a href="postes-de-garde.html" style="color: #BDBDBD; text-decoration: none">Postes de garde</a>
+<a href="batiments-prefabriques.html" style="color: #BDBDBD; text-decoration: none">Bâtiments préfabriqués</a>
+<a href="hangars-metalliques.html" style="color: #BDBDBD; text-decoration: none">Hangars métalliques</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; font-size: 15px">
+<span style="color: #FFFFFF; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; font-size: 14px">Entreprise</span>
+<a href="realisations.html" style="color: #BDBDBD; text-decoration: none">Réalisations</a>
+<a href="entreprise.html" style="color: #BDBDBD; text-decoration: none">L'entreprise</a>
+<a href="livraison-support.html" style="color: #BDBDBD; text-decoration: none">Livraison &amp; support</a>
+<a href="contact.html" style="color: #BDBDBD; text-decoration: none">Contact &amp; devis</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; font-size: 15px">
+<span style="color: #FFFFFF; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; font-size: 14px">Contact</span>
+<span>[Adresse], Dakar, Sénégal</span>
+<a href="tel:+221000000000" style="color: #BDBDBD; text-decoration: none">+221 [XX XXX XX XX]</a>
+<a href="https://wa.me/221000000000" style="color: #BDBDBD; text-decoration: none">WhatsApp +221 [XX XXX XX XX]</a>
+<a href="mailto:contact@mtsenegal.com" style="color: #BDBDBD; text-decoration: none">contact@mtsenegal.com</a>
+</div>
+</div>
+<div style="border-top: 1px solid #2E2E2E; padding-top: 20px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; font-size: 14px">
+<span>© 2026 MT Senegal</span>
+<span style="display: flex; flex-wrap: wrap; gap: 8px 20px"><a href="mentions-legales.html" style="color: #BDBDBD">Mentions légales</a><a href="confidentialite.html" style="color: #BDBDBD">Politique de confidentialité</a></span>
+</div>
+</div>
+</footer>
+
+</div>
+</template>
+<script type="text/dc-logic" id="dc-logic">
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { n: 40, b: 4, refe: true, vest: true, dou: true, reu: false, pays: "Sénégal", form: false, sent: false };
+  }
+  renderVals() {
+    const s = this.state;
+    // Hypothèses de pré-dimensionnement (à valider par MT Senegal)
+    const R = { wcPer: 20, douchePer: 10, lockersPerModule: 30, refeShare: 0.5, postesPerOffice: 4 };
+    const M = {
+      "OC-A3000.1": { t: "Bureau individuel", m2: 7.2, plan: "bureau-de-chantier-oc-a3000-1.webp", fn: "Bureaux" },
+      "OC-A6000.2": { t: "Deux bureaux indépendants, 4 postes", m2: 14.4, plan: "bureau-de-chantier-oc-a6000-2.webp", fn: "Bureaux" },
+      "OC-12": { t: "Salle de réunion 14 personnes", m2: 28.8, plan: "bureaux-chantier-oc-12.webp", fn: "Bureaux" },
+      "HS-10": { t: "Réfectoire 10 places", m2: 14.4, plan: "03-plan-base-vie-chantier.webp", fn: "Réfectoire" },
+      "HS-15": { t: "Réfectoire 24 places", m2: 30, plan: "design-sans-titre-54.webp", fn: "Réfectoire" },
+      "HS-17": { t: "Réfectoire 44 places", m2: 48, plan: "design-sans-titre-53.webp", fn: "Réfectoire" },
+      "LC-A6000.1": { t: "Vestiaire 30 casiers", m2: 14.4, plan: "vestiaires-chantier-lc-a6000-1.webp", fn: "Vestiaires" },
+      "SC-A3000.4": { t: "Douche, 2 WC et lavabos", m2: 7.2, plan: "bungalow-sanitaires-sc-a3000-4.webp", fn: "Sanitaires" },
+      "SC-A6000.1": { t: "4 WC dont 1 PMR, 2 urinoirs", m2: 14.4, plan: "05-plan-base-vie-chantier.webp", fn: "Sanitaires" },
+      "SC-A6000.2": { t: "3 WC et 3 douches", m2: 14.4, plan: "06-plan-base-vie-chantier-1.webp", fn: "Sanitaires" },
+      "SC-A6000.4": { t: "Bloc 6 douches", m2: 14.4, plan: "douche-de-chantier-prix-sc-a6000-4.webp", fn: "Sanitaires" }
+    };
+    const n = Math.max(1, s.n | 0), b = Math.max(0, s.b | 0), tot = n + b;
+    const out = [];
+    const add = (ref, q, why) => { if (q > 0) out.push(Object.assign({ ref: ref, q: q, why: why }, { title: M[ref].t, plan: M[ref].plan, fn: M[ref].fn, m2: M[ref].m2 })); };
+    // Bureaux
+    if (b > 0) {
+      const full = Math.floor(b / R.postesPerOffice), rest = b % R.postesPerOffice;
+      add("OC-A6000.2", full + (rest > 2 ? 1 : 0), b + " personnes de bureau, 4 postes par module");
+      if (rest > 0 && rest <= 2) add("OC-A3000.1", 1, "Postes complémentaires");
+    }
+    if (s.reu) add("OC-12", 1, "Réunions de chantier jusqu'à 14 personnes");
+    // Réfectoire
+    if (s.refe) {
+      let seats = Math.ceil(tot * R.refeShare), h17 = 0, h15 = 0, h10 = 0;
+      while (seats > 44) { h17++; seats -= 44; }
+      if (seats > 24) h17++; else if (seats > 10) h15++; else if (seats > 0) h10++;
+      const why = Math.ceil(tot * R.refeShare) + " places, repas en 2 services";
+      add("HS-17", h17, why); add("HS-15", h15, why); add("HS-10", h10, why);
+    }
+    // Vestiaires
+    if (s.vest) add("LC-A6000.1", Math.ceil(n / R.lockersPerModule), n + " casiers, 1 par personne sur chantier");
+    // Sanitaires
+    const wc = Math.ceil(tot / R.wcPer), sh = s.dou ? Math.ceil(n / R.douchePer) : 0;
+    if (tot <= 10) {
+      add("SC-A3000.4", 1, "Petit effectif : WC et douche dans un seul module");
+    } else {
+      const combo = s.dou ? Math.min(Math.ceil(sh / 3), Math.ceil(wc / 3)) : 0;
+      const wcLeft = Math.max(0, wc - combo * 3), shLeft = Math.max(0, sh - combo * 3);
+      add("SC-A6000.2", combo, "WC et douches mixtes");
+      add("SC-A6000.1", Math.max(1, Math.ceil(wcLeft / 4)), wc + " WC nécessaires (1 pour 20), dont accès PMR");
+      add("SC-A6000.4", Math.ceil(shLeft / 6), sh + " douches nécessaires (1 pour 10)");
+    }
+    const totMod = out.reduce((a, l) => a + l.q * (l.ref === "OC-12" || l.ref === "HS-17" ? 2 : 1), 0);
+    const totM2 = Math.round(out.reduce((a, l) => a + l.q * l.m2, 0) * 10) / 10;
+    const cont = Math.max(1, Math.ceil(totM2 / 150));
+    const summary = "Calculateur base vie — " + s.pays + "\n" + n + " personnes sur chantier, " + b + " au bureau.\n\nComposition proposée :\n" +
+      out.map((l) => "- " + l.q + " × " + l.ref + " (" + l.title + ")").join("\n") +
+      "\n\nTotal : " + totMod + " modules, " + String(totM2).replace(".", ",") + " m².\nDate de démarrage souhaitée : ";
+    const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+    return {
+      n: n, b: b, refe: s.refe, vest: s.vest, dou: s.dou, reu: s.reu,
+      decN: () => this.setState({ n: clamp(n - 5, 1, 1000) }), incN: () => this.setState({ n: clamp(n + 5, 1, 1000) }),
+      setN: (e) => this.setState({ n: clamp(parseInt(e.target.value, 10) || 1, 1, 1000) }),
+      decB: () => this.setState({ b: clamp(b - 1, 0, 200) }), incB: () => this.setState({ b: clamp(b + 1, 0, 200) }),
+      setB: (e) => this.setState({ b: clamp(parseInt(e.target.value, 10) || 0, 0, 200) }),
+      tRefe: () => this.setState({ refe: !s.refe }), tVest: () => this.setState({ vest: !s.vest }),
+      tDou: () => this.setState({ dou: !s.dou }), tReu: () => this.setState({ reu: !s.reu }),
+      setPays: (e) => this.setState({ pays: e.target.value }),
+      presets: [10, 25, 50, 100, 200].map((v) => ({ v: v, bg: v === n ? "#111111" : "#FFFFFF", fg: v === n ? "#FFFFFF" : "#111111", pick: () => this.setState({ n: v }) })),
+      paysList: ["Sénégal", "Mali", "Mauritanie", "Gambie", "Guinée", "Côte d'Ivoire", "Autre pays"].map((v) => ({ v: v, sel: v === s.pays })),
+      lines: out, empty: out.length === 0, totMod: totMod, totM2: String(totM2).replace(".", ","), cont: cont,
+      summary: summary,
+      wa: "https://wa.me/221000000000?text=" + encodeURIComponent(summary),
+      showForm: s.form, hideForm: !s.form,
+      open: () => this.setState({ form: true }),
+      sent: s.sent, notSent: !s.sent,
+      noop: (e) => { if (e && e.preventDefault) e.preventDefault(); },
+      submit: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ sent: true }); }
+    };
+  }
+}
+</script>
+<script type="application/json" id="dc-props">{}</script>
+</body>
+</html>
