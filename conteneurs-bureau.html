@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Page catégorie produit — MT Senegal</title>
+<link rel="icon" type="image/png" href="logo-mt-senegal.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&amp;family=Barlow+Condensed:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+
+<script src="dc-lite.js"></script>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+
+<div style="font-family: Barlow, 'Helvetica Neue', Arial, sans-serif; color: #111111; background: #FFFFFF; width: 100%; font-size: 17px">
+
+<!-- TOP BAR -->
+<div style="background: #111111; color: #D8D8D8; font-size: 14px">
+<div style="max-width: 1280px; margin: 0 auto; padding: 9px 24px; display: flex; flex-wrap: wrap; gap: 6px 28px; justify-content: space-between; align-items: center">
+<span>Livraison et support technique dans toute l'Afrique</span>
+<div style="display: flex; flex-wrap: wrap; gap: 6px 24px">
+<a href="https://wa.me/221000000000" style="color: #FFFFFF; text-decoration: none">WhatsApp +221 [XX XXX XX XX]</a>
+<a href="mailto:contact@mtsenegal.com" style="color: #FFFFFF; text-decoration: none">contact@mtsenegal.com</a>
+</div>
+</div>
+</div>
+
+<!-- HEADER -->
+<header style="background: #FFFFFF; border-bottom: 1px solid #E4E4E1">
+<nav aria-label="Navigation principale" style="max-width: 1280px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; gap: 12px 40px; align-items: center; justify-content: space-between">
+<a href="index.html" aria-label="MT Senegal — accueil" style="display: block; line-height: 0">
+<img src="logo-mt-senegal.png" alt="MT Senegal — Prefabricated Building Solutions" style="height: 62px; width: auto">
+</a>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 30px; font-size: 16px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em">
+<a href="produits.html" style="color: #C5313A; text-decoration: none; padding: 12px 0; border-bottom: 2px solid #C5313A">Produits</a>
+<a href="realisations.html" style="color: #111111; text-decoration: none; padding: 12px 0">Réalisations</a>
+<a href="entreprise.html" style="color: #111111; text-decoration: none; padding: 12px 0">L'entreprise</a>
+<a href="livraison-support.html" style="color: #111111; text-decoration: none; padding: 12px 0">Livraison &amp; support</a>
+<a href="contact.html" style="color: #111111; text-decoration: none; padding: 12px 0">Contact</a>
+</div>
+<a href="#devis" style="background: #C5313A; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 15px; text-transform: uppercase; letter-spacing: 0.04em; padding: 0 22px; height: 48px; display: inline-flex; align-items: center">Demander un devis</a>
+</nav>
+</header>
+
+<!-- HERO -->
+<section style="background: #FFFFFF">
+<div style="max-width: 1280px; margin: 0 auto; padding: 28px 24px 64px; display: flex; flex-direction: column; gap: 28px">
+<nav aria-label="Fil d'Ariane" style="font-size: 14px; color: #555555; display: flex; flex-wrap: wrap; gap: 8px">
+<a href="index.html" style="color: #555555">Accueil</a><span aria-hidden="true">/</span>
+<a href="produits.html" style="color: #555555">Produits</a><span aria-hidden="true">/</span>
+<span aria-current="page" style="color: #111111; font-weight: 600">{{ d.name }}</span>
+</nav>
+<div style="display: flex; flex-wrap: wrap; gap: 48px; align-items: stretch">
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<div style="aspect-ratio: 3 / 2; background: #D9D9D6; position: relative; overflow: hidden">
+<img src="{{ d.photo }}" alt="{{ d.name }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+<div style="aspect-ratio: 4 / 3; background: #D9D9D6; position: relative; overflow: hidden; outline: 2px solid #C5313A; outline-offset: -2px"><img src="{{ d.photo }}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></div>
+<div style="aspect-ratio: 4 / 3; background: #E4E4E1; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #555555; text-align: center; padding: 8px">Photo : vue intérieure</div>
+<div style="aspect-ratio: 4 / 3; background: #FFFFFF; border: 1px solid #E4E4E1; position: relative; overflow: hidden">
+<template data-scif value="{{ d.hasThumbPlan }}" hint-placeholder-val="{{ true }}"><img src="{{ d.thumbPlan }}" alt="Exemple de plan" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain"></template>
+<template data-scif value="{{ d.noThumbPlan }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #555555; text-align: center; padding: 8px">Photo : chantier en cours</span></template>
+</div>
+</div>
+</div>
+<div style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+<h1 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(36px, 3.8vw, 52px); line-height: 1; text-transform: uppercase">{{ d.name }}</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #333333">{{ d.lead }}</p>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; border-top: 2px solid #111111">
+<template data-scfor list="{{ d.bullets }}" as="b" hint-placeholder-count="4">
+<li style="display: flex; gap: 12px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid #E4E4E1"><span aria-hidden="true" style="color: #C5313A; font-weight: 700">—</span>{{ b }}</li>
+</template>
+</ul>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px">
+<a href="#devis" style="background: #C5313A; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 16px; text-transform: uppercase; letter-spacing: 0.04em; padding: 0 26px; height: 54px; display: inline-flex; align-items: center">Demander un devis</a>
+<a href="https://wa.me/221000000000" style="border: 2px solid #111111; color: #111111; text-decoration: none; font-weight: 700; font-size: 16px; text-transform: uppercase; letter-spacing: 0.04em; padding: 0 22px; height: 54px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 10px">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.4A9 9 0 1 1 21 12z"></path></svg>WhatsApp</a>
+</div>
+<p style="margin: 0; font-size: 14px; color: #555555">Devis gratuit et sans engagement. Ou appelez-nous : <a href="tel:+221000000000" style="color: #111111; font-weight: 600">+221 [XX XXX XX XX]</a></p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- MODELS -->
+<template data-scif value="{{ d.hasModels }}" hint-placeholder-val="{{ true }}">
+<section id="modeles" style="background: #FFFFFF; border-top: 1px solid #E4E4E1">
+<div style="max-width: 1280px; margin: 0 auto; padding: 80px 24px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-wrap: wrap; gap: 16px 48px; align-items: flex-end; justify-content: space-between">
+<h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(32px, 3.6vw, 44px); line-height: 1; text-transform: uppercase">{{ d.modelsTitle }}</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #444444; max-width: 560px">{{ d.modelsIntro }}</p>
+</div>
+<template data-scif value="{{ d.hasTabs }}" hint-placeholder-val="{{ false }}">
+<div role="group" aria-label="Filtrer les modèles" style="display: flex; flex-wrap: wrap; gap: 0; border-bottom: 2px solid #111111">
+<template data-scfor list="{{ tabs }}" as="t" hint-placeholder-count="4">
+<button type="button" onClick="{{ t.pick }}" aria-pressed="{{ t.pressed }}" style="min-height: 48px; padding: 0 22px; border: 0; background: {{ t.bg }}; color: {{ t.fg }}; font-weight: 700; font-size: 15px; text-transform: uppercase; letter-spacing: 0.04em; cursor: pointer">{{ t.label }} <span style="font-weight: 500">({{ t.count }})</span></button>
+</template>
+</div>
+</template>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 20px">
+<template data-scfor list="{{ shown }}" as="m" hint-placeholder-count="6">
+<article style="border: 1px solid {{ m.border }}; background: #FFFFFF; display: flex; flex-direction: column">
+<div style="aspect-ratio: 1184 / 813; background: #FFFFFF; border-bottom: 1px solid #E4E4E1; position: relative; overflow: hidden">
+<img src="{{ m.plan }}" alt="Plan du modèle {{ m.ref }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain">
+</div>
+<div style="padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 10px; flex: 1">
+<div style="display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; justify-content: space-between">
+<h3 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 26px; color: #C5313A">{{ m.ref }}</h3>
+<span style="font-size: 14px; font-weight: 600">{{ m.size }}</span>
+</div>
+<p style="margin: 0; font-size: 16px; font-weight: 600; line-height: 1.4; flex: 1">{{ m.title }}</p>
+<a href="#devis" onClick="{{ m.pick }}" style="align-self: flex-start; margin-top: 6px; color: #C5313A; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; font-size: 14px; padding: 8px 0">Devis pour ce modèle →</a>
+</div>
+</article>
+</template>
+</div>
+</div>
+</section>
+</template>
+
+<!-- APPLICATIONS (custom-built categories) -->
+<template data-scif value="{{ d.noModels }}" hint-placeholder-val="{{ false }}">
+<section style="background: #FFFFFF; border-top: 1px solid #E4E4E1">
+<div style="max-width: 1280px; margin: 0 auto; padding: 80px 24px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-wrap: wrap; gap: 16px 48px; align-items: flex-end; justify-content: space-between">
+<h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(32px, 3.6vw, 44px); line-height: 1; text-transform: uppercase">Applications</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #444444; max-width: 560px">Chaque structure est dimensionnée sur mesure : largeur, longueur, hauteur, portes et isolation selon votre usage.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0; border-top: 2px solid #111111">
+<template data-scfor list="{{ d.apps }}" as="a" hint-placeholder-count="6">
+<div style="padding: 24px 24px 24px 0; border-bottom: 1px solid #E4E4E1; display: flex; flex-direction: column; gap: 8px">
+<h3 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 24px; text-transform: uppercase">{{ a.t }}</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #444444">{{ a.d }}</p>
+</div>
+</template>
+</div>
+</div>
+</section>
+</template>
+
+<!-- SPECS + OPTIONS -->
+<section style="background: #F4F4F2; border-top: 1px solid #E4E4E1">
+<div style="max-width: 1280px; margin: 0 auto; padding: 80px 24px; display: flex; flex-wrap: wrap; gap: 56px">
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(32px, 3.6vw, 44px); line-height: 1; text-transform: uppercase">Caractéristiques techniques</h2>
+<table style="width: 100%; border-collapse: collapse; background: #FFFFFF; font-size: 16px">
+<tbody>
+<template data-scfor list="{{ d.specs }}" as="s" hint-placeholder-count="8">
+<tr style="border-bottom: 1px solid #E4E4E1"><th scope="row" style="text-align: left; font-weight: 600; padding: 16px 20px; width: 34%; vertical-align: top">{{ s.k }}</th><td style="padding: 16px 20px; color: #333333; line-height: 1.5">{{ s.v }}</td></tr>
+</template>
+</tbody>
+</table>
+<template data-scif value="{{ d.showDelais }}" hint-placeholder-val="{{ true }}">
+<h3 style="margin: 16px 0 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 28px; text-transform: uppercase">Délais et garantie</h3>
+<table style="width: 100%; border-collapse: collapse; background: #FFFFFF; font-size: 16px">
+<tbody>
+<tr style="border-bottom: 1px solid #E4E4E1"><th scope="row" style="text-align: left; font-weight: 600; padding: 14px 20px; width: 60%">Module standard en stock (3 × 2,40 m ou 6 × 2,40 m)</th><td style="padding: 14px 20px; color: #333333">5 à 7 jours ouvrés</td></tr>
+<tr style="border-bottom: 1px solid #E4E4E1"><th scope="row" style="text-align: left; font-weight: 600; padding: 14px 20px">Module équipé sur commande</th><td style="padding: 14px 20px; color: #333333">15 à 20 jours ouvrés</td></tr>
+<tr style="border-bottom: 1px solid #E4E4E1"><th scope="row" style="text-align: left; font-weight: 600; padding: 14px 20px">Module personnalisé ou sur mesure</th><td style="padding: 14px 20px; color: #333333">4 à 8 semaines</td></tr>
+<tr style="border-bottom: 1px solid #E4E4E1"><th scope="row" style="text-align: left; font-weight: 600; padding: 14px 20px">Grande quantité (base vie complète)</th><td style="padding: 14px 20px; color: #333333">4 à 12 semaines</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 600; padding: 14px 20px">Garantie</th><td style="padding: 14px 20px; color: #333333">24 mois</td></tr>
+</tbody>
+</table>
+<p style="margin: 0; font-size: 14px; color: #555555">Délais de mise à disposition, hors transport jusqu'au pays de destination. La garantie couvre tout défaut de fabrication ou de matériel.</p>
+</template>
+<template data-scif value="{{ d.noDelais }}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #333333; background: #FFFFFF; padding: 18px 20px"><strong>Délai et prix sur devis</strong>, selon les dimensions, l'isolation et les équipements. Structure livrée à plat en conteneur pour réduire le coût de transport.</p>
+</template>
+<a href="#devis" style="align-self: flex-start; color: #C5313A; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; font-size: 15px; padding: 8px 0">Recevoir la fiche technique complète →</a>
+</div>
+<div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(32px, 3.6vw, 44px); line-height: 1; text-transform: uppercase">Options</h2>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; border-top: 2px solid #111111">
+<template data-scfor list="{{ d.options }}" as="o" hint-placeholder-count="8">
+<li style="padding: 14px 0; border-bottom: 1px solid #DAD8D2">{{ o }}</li>
+</template>
+</ul>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #444444"><strong style="color: #111111">Usages :</strong> {{ d.uses }}</p>
+</div>
+</div>
+</section>
+
+<!-- QUOTE FORM -->
+<section id="devis" style="background: #111111; color: #FFFFFF">
+<div style="max-width: 1280px; margin: 0 auto; padding: 88px 24px; display: flex; flex-wrap: wrap; gap: 56px">
+<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(34px, 4vw, 52px); line-height: 1; text-transform: uppercase">{{ d.formTitle }}</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #CFCFCF">{{ d.formIntro }}</p>
+<a href="https://wa.me/221000000000" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; color: #FFFFFF; text-decoration: none; font-weight: 600; padding: 12px 0; border-bottom: 2px solid #C5313A">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.4A9 9 0 1 1 21 12z"></path></svg>Ou écrivez-nous sur WhatsApp</a>
+</div>
+<div style="flex: 999 1 560px; min-width: 0; background: #FFFFFF; color: #111111; padding: 36px; box-sizing: border-box">
+<template data-scif value="{{ sent }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 12px; padding: 32px 0">
+<h3 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 34px; text-transform: uppercase">Merci, c'est envoyé.</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #333333">Notre équipe commerciale vous recontacte très rapidement.</p>
+</div>
+</template>
+<template data-scif value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+<form onSubmit="{{ submit }}" style="display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between">
+<p style="margin: 0; font-size: 14px; color: #444444">Champs obligatoires : <span style="color: #C5313A; font-weight: 700">*</span></p>
+<span style="font-size: 13px; font-weight: 600; background: #F4F4F2; padding: 6px 10px">{{ chip }}</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Nom<input type="text" placeholder="Votre nom" style="height: 48px; border: 1px solid #BDBDB8; padding: 0 14px; font: inherit; font-size: 16px"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Prénom<input type="text" placeholder="Votre prénom" style="height: 48px; border: 1px solid #BDBDB8; padding: 0 14px; font: inherit; font-size: 16px"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Société<input type="text" placeholder="Nom de votre société" style="height: 48px; border: 1px solid #BDBDB8; padding: 0 14px; font: inherit; font-size: 16px"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Code postal<input type="text" placeholder="Votre code postal" style="height: 48px; border: 1px solid #BDBDB8; padding: 0 14px; font: inherit; font-size: 16px"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600"><span>Téléphone <span style="color: #C5313A">*</span></span><input type="tel" required="" placeholder="Numéro de téléphone" style="height: 48px; border: 1px solid #BDBDB8; padding: 0 14px; font: inherit; font-size: 16px"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600"><span>E-mail <span style="color: #C5313A">*</span></span><input type="email" required="" placeholder="Votre e-mail" style="height: 48px; border: 1px solid #BDBDB8; padding: 0 14px; font: inherit; font-size: 16px"></label>
+</div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600"><span>Demande <span style="color: #C5313A">*</span></span><textarea rows="4" required="" placeholder="{{ d.formHint }}" style="border: 1px solid #BDBDB8; padding: 12px 14px; font: inherit; font-size: 16px; resize: vertical"></textarea></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600"><span>Ajouter un fichier <span style="font-weight: 400; font-size: 13px; color: #555555">(PDF, JPG, PNG, DOCX · max. 20 Mo)</span></span><input type="file" accept=".pdf,.jpg,.jpeg,.png,.docx" style="border: 1px dashed #9A9A95; padding: 12px 14px; font: inherit; font-size: 15px; cursor: pointer"></label>
+<button type="submit" style="align-self: flex-start; height: 56px; padding: 0 36px; border: 0; background: #C5313A; color: #FFFFFF; font: inherit; font-size: 16px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; cursor: pointer">Envoyer la demande</button>
+</form>
+</template>
+</div>
+</div>
+</section>
+
+<!-- FAQ -->
+<section style="background: #FFFFFF">
+<div style="max-width: 1280px; margin: 0 auto; padding: 88px 24px; display: flex; flex-wrap: wrap; gap: 48px">
+<h2 style="margin: 0; flex: 1 1 300px; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(32px, 3.6vw, 44px); line-height: 1; text-transform: uppercase">Questions fréquentes</h2>
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; border-top: 2px solid #111111">
+<template data-scfor list="{{ faqs }}" as="f" hint-placeholder-count="4">
+<div style="border-bottom: 1px solid #E4E4E1">
+<button type="button" onClick="{{ f.toggle }}" aria-expanded="{{ f.expanded }}" style="width: 100%; min-height: 64px; background: none; border: 0; padding: 18px 0; display: flex; justify-content: space-between; align-items: center; gap: 16px; text-align: left; font: inherit; font-size: 18px; font-weight: 600; color: #111111; cursor: pointer">{{ f.q }}<span aria-hidden="true" style="font-size: 24px; color: #C5313A; flex: none">{{ f.sign }}</span></button>
+<template data-scif value="{{ f.open }}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; padding: 0 0 20px; font-size: 16px; line-height: 1.65; color: #444444; max-width: 760px">{{ f.a }}</p>
+</template>
+</div>
+</template>
+</div>
+</div>
+</section>
+
+<!-- RELATED -->
+<section style="background: #F4F4F2; border-top: 1px solid #E4E4E1">
+<div style="max-width: 1280px; margin: 0 auto; padding: 80px 24px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-wrap: wrap; gap: 16px 48px; align-items: flex-end; justify-content: space-between">
+<h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(32px, 3.6vw, 44px); line-height: 1; text-transform: uppercase">Autres produits</h2>
+<a href="produits.html" style="color: #111111; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; font-size: 15px; padding: 10px 0">Tous les produits →</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px">
+<template data-scfor list="{{ d.related }}" as="r" hint-placeholder-count="3">
+<a href="produits.html" style="text-decoration: none; color: #111111; background: #FFFFFF; display: flex; flex-direction: column">
+<img src="{{ r.photo }}" alt="{{ r.name }}" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block">
+<span style="padding: 18px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px"><span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 22px; text-transform: uppercase">{{ r.name }}</span><span aria-hidden="true" style="color: #C5313A">→</span></span>
+</a>
+</template>
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer style="background: #111111; color: #BDBDBD">
+<div style="max-width: 1280px; margin: 0 auto; padding: 48px 24px 28px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-wrap: wrap; gap: 32px 64px; justify-content: space-between; align-items: flex-start">
+<div style="background: #FFFFFF; padding: 10px 14px; line-height: 0"><img src="logo-mt-senegal.png" alt="MT Senegal" style="height: 54px; width: auto"></div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px 36px; font-size: 15px">
+<a href="produits.html" style="color: #FFFFFF; text-decoration: none">Produits</a>
+<a href="realisations.html" style="color: #FFFFFF; text-decoration: none">Réalisations</a>
+<a href="entreprise.html" style="color: #FFFFFF; text-decoration: none">L'entreprise</a>
+<a href="livraison-support.html" style="color: #FFFFFF; text-decoration: none">Livraison &amp; support</a>
+<a href="contact.html" style="color: #FFFFFF; text-decoration: none">Contact</a>
+</div>
+</div>
+<div style="border-top: 1px solid #2E2E2E; padding-top: 20px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; font-size: 14px">
+<span>© 2026 MT Senegal</span>
+<span style="display: flex; flex-wrap: wrap; gap: 8px 20px"><a href="mentions-legales.html" style="color: #BDBDBD">Mentions légales</a><a href="confidentialite.html" style="color: #BDBDBD">Politique de confidentialité</a></span>
+</div>
+</div>
+</footer>
+
+</div>
+</template>
+<script type="text/dc-logic" id="dc-logic">
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { sent: false, openFaq: 0, model: null, tab: "Tous" };
+  }
+  renderVals() {
+    const s = this.state;
+    const P = {
+      bureau: "conteneur-bureau.webp", vestiaire: "conteneur-vestiaire.webp",
+      sanitaire: "bloc-sanitaire.webp", basevie: "projet-3.jpg",
+      garde: "poste-de-garde.webp", batiment: "projet-2.webp",
+      hangar: "hangar.webp"
+    };
+    const R = {
+      bureau: { name: "Conteneurs bureau", photo: P.bureau }, vestiaire: { name: "Conteneurs vestiaires", photo: P.vestiaire },
+      sanitaire: { name: "Blocs sanitaires", photo: P.sanitaire }, basevie: { name: "Bases vie", photo: P.basevie },
+      garde: { name: "Postes de garde", photo: P.garde }, batiment: { name: "Bâtiments préfabriqués", photo: P.batiment },
+      hangar: { name: "Hangars métalliques", photo: P.hangar }
+    };
+    const baseSpecs = [
+      { k: "Dimensions", v: "3,00 × 2,40 m (10 pieds) ou 6,00 × 2,40 m (20 pieds). Jusqu'à 11,70 m d'un seul bloc, largeur hors gabarit 3,00 m." },
+      { k: "Hauteur", v: "Extérieure 2,60 m · intérieure sous plafond 2,40 m" },
+      { k: "Structure", v: "Cadre en acier galvanisé et peint, assemblage boulonné sans soudure" },
+      { k: "Murs", v: "Panneaux sandwich 50, 60 ou 100 mm, isolation polyuréthane ou laine de roche, tôle d'acier galvanisée 0,50 mm, blanc RAL 9002" },
+      { k: "Plafond", v: "Panneau sandwich polyuréthane 50 mm (option 100 mm)" },
+      { k: "Sol", v: "Panneau fibre-ciment 18 mm incombustible (A1) et revêtement PVC antidérapant. Charge 250 kg/m²." },
+      { k: "Porte", v: "Porte extérieure 845 × 1960 mm, cadre acier galvanisé, serrure à cylindre" },
+      { k: "Fenêtres", v: "PVC 970 × 1200 mm, double vitrage 4+9+4 mm" },
+      { k: "Électricité", v: "220 V, tableau électrique, éclairage LED intérieur et extérieur, prises et interrupteurs" }
+    ];
+    const D = {
+      bureau: {
+        name: "Conteneurs bureau", photo: P.bureau,
+        lead: "Bureaux de chantier et bungalows bureau en acier galvanisé et panneaux sandwich isolés. Six agencements standards de 7,2 à 28,8 m², ou un plan sur mesure. Juxtaposables et superposables pour créer des espaces plus grands.",
+        bullets: ["Livraison et montage au Sénégal et partout en Afrique", "Livré préassemblé ou en kit : jusqu'à 10 modules par conteneur 40 pieds", "Électricité et éclairage LED inclus, climatisation en option", "Garantie 24 mois, modèles standards disponibles en 5 à 7 jours ouvrés"],
+        modelsTitle: "Modèles et plans", modelsIntro: "Choisissez un agencement standard ou envoyez-nous votre plan : nous adaptons les cloisons, les ouvertures et les équipements.",
+        types: [],
+        models: [
+          { ref: "OC-A3000.1", size: "7,2 m² · 300 × 240 cm", plan: "bureau-de-chantier-oc-a3000-1.webp", title: "Bureau individuel, poste de travail en U" },
+          { ref: "OC-A6000.1", size: "14,4 m² · 600 × 240 cm", plan: "bureaux-de-chantier-oc-a6000-1.webp", title: "Deux grands bureaux face à face" },
+          { ref: "OC-A6000.2", size: "14,4 m² · 600 × 240 cm", plan: "bureau-de-chantier-oc-a6000-2.webp", title: "Deux bureaux indépendants" },
+          { ref: "OC-A6000.3", size: "14,4 m² · 600 × 240 cm", plan: "05-plan-bureaux-de-chantier.webp", title: "Deux bureaux et kitchenette centrale" },
+          { ref: "OC-A6000.4", size: "14,4 m² · 600 × 240 cm", plan: "06-plan-bureaux-de-chantier.webp", title: "Bureau de direction avec sanitaire" },
+          { ref: "OC-12", size: "28,8 m² · 2 × 600 × 240 cm", plan: "bureaux-chantier-oc-12.webp", title: "Salle de réunion 14 personnes" }
+        ],
+        specs: baseSpecs.concat([{ k: "Poids", v: "Module 20 pieds : environ 1 600 kg à vide" }]),
+        options: ["Isolation renforcée jusqu'à 100 mm", "Climatisation réversible et VMC", "Barreaux anti-intrusion, volet roulant, store brise-soleil", "Grande fenêtre ou baie vitrée, PVC ou aluminium", "Sanitaire intégré : WC, lavabo, chauffe-eau", "Kitchenette : évier inox et plan de travail", "Kit de jonction, escaliers et coursives pour R+1 / R+2", "Sol vinyle, parquet ou carrelage", "Couleur extérieure RAL au choix", "Accès PMR : rampe, porte élargie, sanitaire adapté"],
+        uses: "bureaux de chantier, salles de réunion, bureaux de direction, extensions d'entreprise, bureaux administratifs temporaires.",
+        delais: true,
+        formTitle: "Devis pour des conteneurs bureau", formIntro: "Indiquez le nombre de modules, le lieu et votre délai. Nous vous envoyons une proposition chiffrée.", formHint: "Nombre de modules, lieu du projet, délai souhaité…",
+        faqs: [
+          { q: "Peut-on assembler plusieurs conteneurs bureau ?", a: "Oui. Les modules se juxtaposent et se superposent jusqu'à deux ou trois niveaux, avec kits de jonction, escaliers et coursives." },
+          { q: "Quelle différence entre livraison en kit et préassemblée ?", a: "Préassemblé, le bureau arrive prêt à l'emploi. En kit, jusqu'à 10 bureaux vides de 15 m² tiennent dans un conteneur maritime de 40 pieds, ce qui réduit fortement le coût de transport à l'export." },
+          { q: "Les bureaux sont-ils adaptés à la chaleur ?", a: "Oui. Les panneaux sandwich isolés jusqu'à 100 mm, le double vitrage et la climatisation en option assurent un bon confort, y compris en climat chaud." },
+          { q: "Quels sont les délais et la garantie ?", a: "Les modèles standards en stock sont disponibles en 5 à 7 jours ouvrés, les modules équipés sur commande en 15 à 20 jours ouvrés et les projets sur mesure en 4 à 8 semaines, hors transport. Garantie 24 mois." }
+        ],
+        related: [R.vestiaire, R.sanitaire, R.garde]
+      },
+      sanitaires: {
+        name: "Blocs sanitaires", photo: P.sanitaire,
+        lead: "Cabines WC, douches et blocs sanitaires combinés pour chantiers, sites industriels, camps et événements. Livrés équipés et prêts à raccorder, de la cabine individuelle au bloc collectif de 14,4 m².",
+        bullets: ["15 modèles : WC, douches et sanitaires combinés", "Modèles accessibles PMR", "Livré équipé : WC, lavabos, douches, plomberie et électricité", "Garantie 24 mois, livraison dans toute l'Afrique"],
+        modelsTitle: "Modèles et plans", modelsIntro: "Filtrez par type de sanitaire. Chaque modèle peut être adapté : nombre de cabines, urinoirs, lavabos, accès PMR.",
+        types: ["WC", "Douches", "Combinés"],
+        models: [
+          { type: "WC", ref: "SN-24", size: "2,05 m² · 143 × 143 cm", plan: "wc-de-chantier-simple-sn-24.webp", title: "Cabine WC simple" },
+          { type: "WC", ref: "SN-20", size: "3,83 m² · 268 × 143 cm", plan: "toilettes-de-chantier-sn-20.webp", title: "Cabine WC double" },
+          { type: "WC", ref: "SC-A2000.1", size: "4,8 m² · 240 × 200 cm", plan: "cabine-wc-pmr-sc-a2000-1.webp", title: "Cabine WC PMR" },
+          { type: "WC", ref: "SC-A3000.2", size: "7,2 m² · 300 × 240 cm", plan: "toilettes-chantier-sc-a3000-2.webp", title: "WC doubles, urinoir et lave-mains" },
+          { type: "WC", ref: "SN-40", size: "14,4 m² · 600 × 240 cm", plan: "toilettes-de-chantier-prix-sn-40.webp", title: "WC, 4 urinoirs et 2 lave-mains" },
+          { type: "WC", ref: "SC-A6000.8", size: "14,4 m² · 600 × 240 cm", plan: "cabine-wc-pmrwc-standard-sc-a6000-8.webp", title: "WC PMR indépendant et WC doubles" },
+          { type: "Douches", ref: "SN-25", size: "2,05 m² · 143 × 143 cm", plan: "cabine-de-douche-de-chantier-sn-25.webp", title: "Cabine de douche simple" },
+          { type: "Douches", ref: "SN-22", size: "3,83 m² · 268 × 143 cm", plan: "douche-chantier-sn-22.webp", title: "Cabine de douche double" },
+          { type: "Douches", ref: "SC-A3000.3", size: "7,2 m² · 300 × 240 cm", plan: "douches-de-chantier-sc-a3000-3.webp", title: "Triple cabine de douche" },
+          { type: "Douches", ref: "SC-A6000.4", size: "14,4 m² · 600 × 240 cm", plan: "douche-de-chantier-prix-sc-a6000-4.webp", title: "Bloc douches" },
+          { type: "Combinés", ref: "SN-21", size: "3,83 m² · 268 × 143 cm", plan: "bungalow-sanitaire-combine-sn-21.webp", title: "Sanitaire combiné avec douche" },
+          { type: "Combinés", ref: "SC-A2500.2", size: "7,2 m² · 300 × 240 cm", plan: "bloc-sanitaire-wc-pmr-sc-a2500-2.webp", title: "WC PMR et WC classique" },
+          { type: "Combinés", ref: "SC-A3000.4", size: "7,2 m² · 300 × 240 cm", plan: "bungalow-sanitaires-sc-a3000-4.webp", title: "Douche, 2 WC et lavabos" },
+          { type: "Combinés", ref: "SC-A6000.1", size: "14,4 m² · 600 × 240 cm", plan: "05-plan-base-vie-chantier.webp", title: "Bloc WC et douches avec espace PMR" },
+          { type: "Combinés", ref: "SC-A6000.2", size: "14,4 m² · 600 × 240 cm", plan: "06-plan-base-vie-chantier-1.webp", title: "Sanitaires collectifs avec lavabos" }
+        ],
+        specs: [
+          { k: "Dimensions", v: "De 143 × 143 cm (cabine individuelle) à 600 × 240 cm (bloc collectif)" },
+          { k: "Structure", v: "Cadre en acier galvanisé et peint, assemblage boulonné" },
+          { k: "Murs", v: "Panneaux sandwich isolation polyuréthane 50 mm, tôle d'acier galvanisée, blanc RAL 9002" },
+          { k: "Sol", v: "Panneau fibre-ciment 18 mm incombustible (A1) et revêtement PVC antidérapant" },
+          { k: "Lavabo", v: "Lavabo mural 37 × 45 cm" },
+          { k: "Douche", v: "Receveur antidérapant 92 × 102 cm, acrylique, armature de douche incluse" },
+          { k: "WC", v: "WC à l'anglaise, réservoir 450 × 375 mm" },
+          { k: "Plomberie", v: "Eaux usées PVC 50 et 100 mm · eau propre : entrée 25 mm, distribution 20 mm" },
+          { k: "Électricité", v: "220 V, éclairage LED, tableau électrique" }
+        ],
+        options: ["Chauffe-eau 30 L ou instantané", "WC turc ou WC inox", "Lavabos céramique ou inox, meubles sous-lavabo", "Urinoirs", "Cabine accessible PMR", "Fosse septique PVC ou fibre de verre", "Ventilation mécanique (VMC)", "Accessoires : porte-savon, distributeur, miroir", "Couleur extérieure RAL au choix"],
+        uses: "chantiers, bases vie, sites industriels et miniers, écoles, événements.",
+        delais: true,
+        formTitle: "Devis pour des blocs sanitaires", formIntro: "Indiquez le nombre de personnes, le type de sanitaires et le lieu. Nous vous proposons la configuration adaptée.", formHint: "Nombre de personnes, WC / douches / PMR, raccordement disponible, lieu…",
+        faqs: [
+          { q: "Comment raccorder un bloc sanitaire ?", a: "Les blocs sont livrés avec la plomberie et l'électricité installées : il suffit de les raccorder au réseau d'eau, d'évacuation et d'électricité. Une fosse septique PVC ou en fibre de verre peut être fournie si le site n'a pas de réseau." },
+          { q: "Proposez-vous des sanitaires accessibles PMR ?", a: "Oui. Plusieurs modèles intègrent une cabine PMR (SC-A2000.1, SC-A2500.2, SC-A6000.1, SC-A6000.8) et tous peuvent être adaptés." },
+          { q: "Peut-on combiner WC, douches et vestiaires ?", a: "Oui. Les modèles combinés regroupent WC, douches et lavabos, et les blocs se juxtaposent avec des vestiaires pour former une base vie." },
+          { q: "Quels sont les délais et la garantie ?", a: "Modèles standards en 5 à 7 jours ouvrés, modules équipés en 15 à 20 jours ouvrés, hors transport. Garantie 24 mois." }
+        ],
+        related: [R.vestiaire, R.basevie, R.bureau]
+      },
+      "bases-vie": {
+        name: "Bases vie", photo: P.basevie,
+        lead: "Bases vie complètes pour chantiers, mines et sites isolés : bureaux, réfectoires, vestiaires et sanitaires assemblés selon vos effectifs. Nous dimensionnons l'ensemble et livrons tous les modules depuis un seul fournisseur.",
+        bullets: ["Bureaux, réfectoires jusqu'à 44 places, vestiaires et sanitaires", "Plan d'implantation proposé selon votre effectif", "Modules superposables jusqu'au R+2, escaliers et coursives", "Livraison complète et montage partout en Afrique"],
+        modelsTitle: "Modules de base vie", modelsIntro: "Une base vie se compose de modules standards. Filtrez par fonction, ou indiquez votre effectif : nous proposons l'implantation.",
+        types: ["Bureaux", "Réfectoires", "Vestiaires", "Sanitaires"],
+        models: [
+          { type: "Bureaux", ref: "OC-A6000.1", size: "14,4 m² · 600 × 240 cm", plan: "bureaux-de-chantier-oc-a6000-1.webp", title: "Bureau double poste face à face" },
+          { type: "Bureaux", ref: "OC-A6000.4", size: "14,4 m² · 600 × 240 cm", plan: "06-plan-bureaux-de-chantier.webp", title: "Bureau avec sanitaire intégré" },
+          { type: "Réfectoires", ref: "HS-10", size: "14,4 m² · 600 × 240 cm", plan: "03-plan-base-vie-chantier.webp", title: "Réfectoire 10 places avec coin cuisine" },
+          { type: "Réfectoires", ref: "HS-15", size: "30 m² · 1000 × 300 cm", plan: "design-sans-titre-54.webp", title: "Réfectoire 24 places" },
+          { type: "Réfectoires", ref: "HS-17", size: "48 m² · 2 × 1000 × 240 cm", plan: "design-sans-titre-53.webp", title: "Réfectoire 44 places" },
+          { type: "Vestiaires", ref: "LC-A6000.2", size: "14,4 m² · 600 × 240 cm", plan: "base-de-vie-vestiaire-avec-douche-et-sanitaires-lc-a6000-2.webp", title: "Vestiaire avec douches et sanitaires" },
+          { type: "Sanitaires", ref: "SC-A6000.1", size: "14,4 m² · 600 × 240 cm", plan: "05-plan-base-vie-chantier.webp", title: "Bloc sanitaires séparés avec espace PMR" },
+          { type: "Sanitaires", ref: "SC-A6000.2", size: "14,4 m² · 600 × 240 cm", plan: "06-plan-base-vie-chantier-1.webp", title: "Bloc sanitaire complet, lavabos collectifs" }
+        ],
+        specs: baseSpecs.concat([{ k: "Superposition", v: "Hauteur extérieure 5,20 m (R+1) à 7,80 m (R+2), escaliers et coursives extérieurs" }]),
+        options: ["Climatisation réversible et VMC", "Réfectoire équipé : évier inox, plan de travail, coin cuisine", "Chauffe-eau et sanitaires complets", "Kit de jonction, escaliers et coursives pour R+1 / R+2", "Accès PMR : rampe, porte élargie, sanitaire adapté", "Barreaux anti-intrusion et volets roulants", "Fosse septique PVC ou fibre de verre", "Couleur extérieure RAL au choix"],
+        uses: "chantiers de BTP, sites miniers et énergétiques, projets d'infrastructure, camps humanitaires.",
+        delais: true,
+        formTitle: "Devis pour une base vie", formIntro: "Indiquez l'effectif, la durée du projet et le lieu. Nous vous proposons une implantation complète et chiffrée.", formHint: "Effectif sur site, besoins (bureaux, réfectoire, vestiaires, sanitaires), lieu, date de démarrage…",
+        faqs: [
+          { q: "Comment dimensionner une base vie ?", a: "Indiquez-nous l'effectif et la durée du chantier : nous calculons le nombre de bureaux, places de réfectoire, vestiaires et sanitaires et vous proposons un plan d'implantation." },
+          { q: "Peut-on superposer les modules ?", a: "Oui, jusqu'au R+2, avec escaliers et coursives extérieurs. Cela réduit l'emprise au sol sur les sites contraints." },
+          { q: "Livrez-vous l'ensemble en une seule fois ?", a: "Oui, ou en plusieurs phases selon l'avancement du chantier. Les modules peuvent être expédiés en kit pour réduire le coût de transport." },
+          { q: "Quels sont les délais ?", a: "Pour une base vie complète, comptez 4 à 12 semaines selon la quantité et les options, hors transport. Garantie 24 mois." }
+        ],
+        related: [R.bureau, R.sanitaire, R.vestiaire]
+      },
+      vestiaires: {
+        name: "Conteneurs vestiaires", photo: P.vestiaire,
+        lead: "Vestiaires de chantier pour le personnel, avec ou sans douches et WC intégrés. Six modèles de 7,2 à 14,4 m², en acier galvanisé et panneaux sandwich isolés, livrés prêts à l'emploi.",
+        bullets: ["6 modèles, avec ou sans douches et WC", "Bancs et casiers selon l'effectif", "Livré préassemblé ou en kit, juxtaposable avec les blocs sanitaires", "Garantie 24 mois, livraison dans toute l'Afrique"],
+        modelsTitle: "Modèles et plans", modelsIntro: "Choisissez un modèle standard ou indiquez votre effectif : nous adaptons les bancs, casiers, douches et WC.",
+        types: [],
+        models: [
+          { ref: "LC-A3000.4", size: "7,2 m² · 300 × 240 cm", plan: "vestiaire-de-chantier-lc-a3000-4.webp", title: "Vestiaire type 1" },
+          { ref: "LC-A3000.1", size: "7,2 m² · 300 × 240 cm", plan: "vestiaire-chantier-lc-a3000-1.webp", title: "Vestiaire type 2" },
+          { ref: "LC-A6000.1", size: "14,4 m² · 600 × 240 cm", plan: "vestiaires-chantier-lc-a6000-1.webp", title: "Vestiaire type 3" },
+          { ref: "LC-A6000.2", size: "14,4 m² · 600 × 240 cm", plan: "bungalow-vestiaire-chantier-lc-a6000-2.webp", title: "Vestiaire avec 2 douches et WC" },
+          { ref: "LC-10", size: "14,4 m² · 600 × 240 cm", plan: "vestiaire-de-chantier-lc-10.webp", title: "Vestiaire avec 3 cabines de douche" },
+          { ref: "LC-11", size: "14,4 m² · 600 × 240 cm", plan: "vestiaire-de-chantier-lc-11.webp", title: "Vestiaire avec douche et WC" }
+        ],
+        specs: baseSpecs,
+        options: ["Casiers métalliques individuels", "Bancs intégrés", "Douches et WC intégrés", "Chauffe-eau 30 L ou instantané", "Climatisation et VMC", "Barreaux anti-intrusion aux fenêtres", "Accès PMR", "Couleur extérieure RAL au choix"],
+        uses: "chantiers, sites industriels et miniers, entrepôts, installations sportives.",
+        delais: true,
+        formTitle: "Devis pour des vestiaires", formIntro: "Indiquez l'effectif, les équipements souhaités et le lieu. Nous vous proposons le modèle adapté.", formHint: "Effectif, douches / WC, casiers, lieu du projet…",
+        faqs: [
+          { q: "Combien de personnes par vestiaire ?", a: "Cela dépend du modèle et de l'agencement des bancs et casiers. Indiquez-nous votre effectif et nous dimensionnons les vestiaires." },
+          { q: "Peut-on ajouter des douches et des WC ?", a: "Oui. Les modèles LC-A6000.2, LC-10 et LC-11 intègrent douches et WC, et tous les vestiaires peuvent être juxtaposés à un bloc sanitaire." },
+          { q: "Quels sont les délais et la garantie ?", a: "Modèles standards en 5 à 7 jours ouvrés, modules équipés en 15 à 20 jours ouvrés, hors transport. Garantie 24 mois." }
+        ],
+        related: [R.sanitaire, R.basevie, R.bureau]
+      },
+      "postes-de-garde": {
+        name: "Postes de garde", photo: P.garde,
+        lead: "Guérites de gardiennage et postes de contrôle d'accès pour chantiers, sites industriels, ports et parkings. Du poste individuel compact au poste avec espace bureau et accueil.",
+        bullets: ["3 modèles de 2,05 à 7,2 m²", "Grandes surfaces vitrées pour une vision dégagée", "Électricité et éclairage inclus, climatisation en option", "Garantie 24 mois, livraison dans toute l'Afrique"],
+        modelsTitle: "Modèles et plans", modelsIntro: "Choisissez la taille selon le nombre d'agents et les fonctions du poste : contrôle, accueil, bureau.",
+        types: [],
+        models: [
+          { ref: "GH-1500.1", size: "2,05 m² · 143 × 143 cm", plan: "01-plan-abri-de-chantier-gh-1500.1.webp", title: "Guérite compacte, poste de surveillance individuel" },
+          { ref: "GH-1500.2", size: "3,1 m² · 218 × 143 cm", plan: "02-plan-abri-de-chantier-gh-1500.2.webp", title: "Guérite standard, espace de contrôle élargi" },
+          { ref: "OC-A3000.1", size: "7,2 m² · 300 × 240 cm", plan: "05-plan-abri-de-chantier-oc.a3000.1.webp", title: "Poste de contrôle avec espace bureau et accueil" }
+        ],
+        specs: [
+          { k: "Dimensions", v: "143 × 143 cm, 218 × 143 cm ou 300 × 240 cm" },
+          { k: "Structure", v: "Cadre en acier galvanisé et peint, assemblage boulonné" },
+          { k: "Murs", v: "Panneaux sandwich isolés polyuréthane, blanc RAL 9002" },
+          { k: "Sol", v: "Panneau fibre-ciment incombustible (A1) et revêtement PVC antidérapant" },
+          { k: "Fenêtres", v: "PVC double vitrage, grand format sur plusieurs faces" },
+          { k: "Électricité", v: "220 V, éclairage LED intérieur et extérieur, prises" }
+        ],
+        options: ["Baie vitrée et fenêtres grand format", "Guichet de passage", "Climatisation", "Volet roulant et barreaux anti-intrusion", "Store brise-soleil", "Couleur extérieure RAL ou logo de votre entreprise"],
+        uses: "entrées de chantier, sites industriels, ports, parkings, résidences, zones logistiques.",
+        delais: true,
+        formTitle: "Devis pour des postes de garde", formIntro: "Indiquez le nombre de postes, les équipements et le lieu. Nous vous envoyons une proposition chiffrée.", formHint: "Nombre de postes, modèle, climatisation, lieu…",
+        faqs: [
+          { q: "Les postes de garde sont-ils climatisés ?", a: "La climatisation est proposée en option sur tous les modèles, recommandée en climat chaud." },
+          { q: "Peut-on personnaliser le poste aux couleurs de l'entreprise ?", a: "Oui : couleur extérieure RAL au choix et logo sur demande." },
+          { q: "Quels sont les délais et la garantie ?", a: "Modèles standards en 5 à 7 jours ouvrés, hors transport. Garantie 24 mois." }
+        ],
+        related: [R.bureau, R.sanitaire, R.vestiaire]
+      },
+      batiments: {
+        name: "Bâtiments préfabriqués", photo: P.batiment,
+        lead: "Bâtiments modulaires de bureaux, d'hébergement, écoles ou centres de santé, réalisés par assemblage de modules en acier galvanisé. Sur un ou plusieurs niveaux, selon vos plans.",
+        bullets: ["Plans sur mesure, de quelques modules à plusieurs centaines de m²", "Un, deux ou trois niveaux avec escaliers et coursives", "Bardage extérieur en option : aluminium, bois ou fibre-ciment", "Livraison et montage partout en Afrique"],
+        types: [], models: [],
+        apps: [
+          { t: "Bureaux", d: "Sièges de projet, bureaux administratifs et extensions d'entreprise." },
+          { t: "Hébergement", d: "Logements de personnel, dortoirs et chambres pour sites isolés." },
+          { t: "Écoles", d: "Salles de classe, bâtiments administratifs et extensions scolaires." },
+          { t: "Santé", d: "Centres de santé, cliniques temporaires et bâtiments médicaux." },
+          { t: "Commerce", d: "Points de vente, agences et espaces d'accueil." },
+          { t: "Services publics", d: "Bâtiments administratifs et équipements pour collectivités." }
+        ],
+        specs: [
+          { k: "Modules", v: "3,00 / 6,00 m et jusqu'à 11,70 m de long, largeur 2,40 ou 3,00 m, juxtaposés pour former de grands espaces" },
+          { k: "Niveaux", v: "R+1 (hauteur extérieure 5,20 m) à R+2 (7,80 m), escaliers et coursives extérieurs" },
+          { k: "Hauteur sous plafond", v: "2,40 m à 2,75 m selon le module" },
+          { k: "Structure", v: "Acier galvanisé, assemblage boulonné sans soudure" },
+          { k: "Murs", v: "Panneaux sandwich 50 à 100 mm, polyuréthane ou laine de roche" },
+          { k: "Bardage", v: "Blanc RAL 9002 standard. Option : bardage aluminium, bois (teck) ou fibre-ciment." },
+          { k: "Sol", v: "Fibre-ciment 18 mm incombustible (A1), revêtement PVC, parquet ou carrelage" },
+          { k: "Électricité", v: "220 V, tableau électrique, éclairage LED, prises et réseau" }
+        ],
+        options: ["Isolation thermique et acoustique renforcée", "Climatisation réversible et VMC", "Sanitaires, kitchenettes et réfectoires", "Escaliers, coursives et garde-corps", "Accès PMR", "Bardage extérieur et couleur au choix", "Faux plafond et finitions intérieures"],
+        uses: "bureaux permanents, hébergement, écoles, santé, commerces, services publics.",
+        delais: false,
+        formTitle: "Devis pour un bâtiment préfabriqué", formIntro: "Envoyez-nous votre plan ou décrivez le projet : surface, nombre de niveaux, usage et lieu. Nous vous envoyons une étude chiffrée.", formHint: "Surface, nombre de niveaux, usage, plan disponible, lieu…",
+        faqs: [
+          { q: "Peut-on construire sur plusieurs niveaux ?", a: "Oui, jusqu'au R+2, avec escaliers et coursives extérieurs." },
+          { q: "Le bâtiment peut-il être permanent ?", a: "Oui. Avec un bardage extérieur et des finitions adaptées, un bâtiment modulaire convient à un usage durable." },
+          { q: "Quel est le délai et le prix ?", a: "Ils dépendent de la surface, des niveaux et des finitions. Envoyez-nous votre plan pour recevoir une étude chiffrée." }
+        ],
+        related: [R.bureau, R.basevie, R.hangar]
+      },
+      hangars: {
+        name: "Hangars métalliques", photo: P.hangar,
+        lead: "Hangars et entrepôts préfabriqués à ossature en acier galvanisé, dimensionnés sur mesure. Une alternative rapide et économique à la construction traditionnelle pour le stockage, les ateliers et l'industrie.",
+        bullets: ["Dimensions, hauteur et portes sur mesure", "Structure livrée à plat en conteneur, coût de transport réduit", "Fondation légère : longrines ou dalle béton", "Conçu selon les normes européennes et américaines"],
+        types: [], models: [],
+        apps: [
+          { t: "Stockage et entrepôts", d: "Matériel, marchandises, véhicules ou engins, avec grandes portes manuelles ou électriques." },
+          { t: "Ateliers et usines", d: "Ateliers de maintenance, unités de production et espaces de travail industriels." },
+          { t: "Agriculture", d: "Stockage de récoltes, semences, aliments, machines agricoles ou abri pour le bétail." },
+          { t: "Mines et énergie", d: "Magasins de pièces, ateliers et abris pour sites isolés." },
+          { t: "Logistique", d: "Plateformes de stockage temporaires ou permanentes, extensibles selon l'activité." },
+          { t: "Écoles et équipements", d: "Salles de sport, préaux et espaces polyvalents." }
+        ],
+        specs: [
+          { k: "Dimensions", v: "Sur mesure : largeur, longueur et hauteur selon votre usage" },
+          { k: "Structure", v: "Ossature en acier galvanisé, poteaux et traverses boulonnés" },
+          { k: "Bardage", v: "Tôle d'acier ou panneaux sandwich, isolation laine de roche ou laine de verre" },
+          { k: "Toiture", v: "Tôle trapézoïdale galvanisée et peinte, ou panneaux sandwich isolés polyuréthane. Gouttières PVC ou métal." },
+          { k: "Portes", v: "Acier, aluminium, PVC ou coupe-feu. Grandes portes rideau manuelles ou électriques." },
+          { k: "Fenêtres", v: "PVC ou aluminium double vitrage, coulissantes ou guillotine" },
+          { k: "Fondations", v: "Fondation légère : longrines ou dalle béton" },
+          { k: "Transport", v: "Éléments prépeints, livrés à plat en conteneur, montage à la grue ou au chariot élévateur" }
+        ],
+        options: ["Isolation thermique et acoustique", "Ventilation et climatisation", "Bureaux et locaux fermés intégrés", "Sanitaires et conteneurs sanitaires", "Rayonnages et établis", "Vidéosurveillance et alarme", "Câblage électrique et réseau", "Volets roulants et barreaux anti-intrusion"],
+        uses: "entrepôts, ateliers, agriculture, logistique, sites miniers et industriels.",
+        delais: false,
+        formTitle: "Devis pour un hangar métallique", formIntro: "Indiquez les dimensions souhaitées, l'usage et le lieu. Nous vous envoyons une étude et un prix.", formHint: "Dimensions (L × l × H), usage, type de portes, isolation, lieu…",
+        faqs: [
+          { q: "Un hangar métallique peut-il être déplacé ?", a: "Oui. La structure boulonnée se démonte, se transporte et se remonte sur un autre site." },
+          { q: "Quelles fondations faut-il prévoir ?", a: "Une fondation légère suffit : longrines ou dalle béton, qui peut être préparée avant la livraison pour gagner du temps." },
+          { q: "Le hangar résiste-t-il aux conditions climatiques ?", a: "Oui. La structure est conçue selon les normes européennes et américaines et peut être renforcée pour les zones à vent fort." },
+          { q: "Quel est le délai et le prix ?", a: "Ils dépendent des dimensions, de l'isolation et des équipements. Envoyez-nous votre besoin pour recevoir une étude chiffrée." }
+        ],
+        related: [R.batiment, R.basevie, R.bureau]
+      }
+    };
+    const key = D[this.props.categorie] ? this.props.categorie : "bureau";
+    const d = D[key];
+    const hasTabs = d.types.length > 0;
+    const tab = hasTabs && d.types.indexOf(s.tab) >= 0 ? s.tab : "Tous";
+    const list = tab === "Tous" ? d.models : d.models.filter((m) => m.type === tab);
+    const tabNames = ["Tous"].concat(d.types);
+    return {
+      d: Object.assign({}, d, {
+        hasModels: d.models.length > 0, noModels: d.models.length === 0, hasTabs: hasTabs,
+        hasThumbPlan: d.models.length > 0, noThumbPlan: d.models.length === 0,
+        thumbPlan: d.models.length ? d.models[d.models.length > 1 ? 1 : 0].plan : "",
+        showDelais: d.delais, noDelais: !d.delais
+      }),
+      tabs: tabNames.map((t) => ({
+        label: t, count: t === "Tous" ? d.models.length : d.models.filter((m) => m.type === t).length,
+        pressed: t === tab ? "true" : "false", bg: t === tab ? "#111111" : "transparent", fg: t === tab ? "#FFFFFF" : "#111111",
+        pick: () => this.setState({ tab: t })
+      })),
+      shown: list.map((m) => Object.assign({}, m, {
+        border: s.model === m.ref ? "#C5313A" : "#E4E4E1",
+        pick: () => this.setState({ model: m.ref })
+      })),
+      chip: s.model ? "Modèle : " + s.model : "Produit : " + d.name,
+      sent: s.sent,
+      notSent: !s.sent,
+      submit: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ sent: true }); },
+      faqs: d.faqs.map((f, i) => ({
+        q: f.q, a: f.a,
+        open: s.openFaq === i,
+        expanded: s.openFaq === i ? "true" : "false",
+        sign: s.openFaq === i ? "−" : "+",
+        toggle: () => this.setState({ openFaq: s.openFaq === i ? -1 : i })
+      }))
+    };
+  }
+}
+</script>
+<script type="application/json" id="dc-props">{"categorie": "bureau"}</script>
+</body>
+</html>

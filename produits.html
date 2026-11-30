@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Nos produits — MT Senegal</title>
+<link rel="icon" type="image/png" href="logo-mt-senegal.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&amp;family=Barlow+Condensed:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#111111}a:hover{color:#C5313A}
+</style>
+
+<script src="dc-lite.js"></script>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+
+<div style="font-family: Barlow, 'Helvetica Neue', Arial, sans-serif; color: #111111; background: #FFFFFF; width: 100%; font-size: 17px">
+
+<!-- TOP BAR -->
+<div style="background: #111111; color: #D8D8D8; font-size: 14px">
+<div style="max-width: 1280px; margin: 0 auto; padding: 9px 24px; display: flex; flex-wrap: wrap; gap: 6px 28px; justify-content: space-between; align-items: center">
+<span>Livraison et support technique dans toute l'Afrique</span>
+<div style="display: flex; flex-wrap: wrap; gap: 6px 24px">
+<a href="https://wa.me/221000000000" style="color: #FFFFFF; text-decoration: none">WhatsApp +221 [XX XXX XX XX]</a>
+<a href="mailto:contact@mtsenegal.com" style="color: #FFFFFF; text-decoration: none">contact@mtsenegal.com</a>
+</div>
+</div>
+</div>
+
+<!-- HEADER -->
+<header style="background: #FFFFFF; border-bottom: 1px solid #E4E4E1">
+<nav aria-label="Navigation principale" style="max-width: 1280px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; gap: 12px 40px; align-items: center; justify-content: space-between">
+<a href="index.html" aria-label="MT Senegal — accueil" style="display: block; line-height: 0">
+<img src="logo-mt-senegal.png" alt="MT Senegal — Prefabricated Building Solutions" style="height: 62px; width: auto">
+</a>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 30px; font-size: 16px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em">
+<a href="produits.html" aria-current="page" style="color: #C5313A; text-decoration: none; padding: 12px 0; border-bottom: 2px solid #C5313A">Produits</a>
+<a href="realisations.html" style="color: #111111; text-decoration: none; padding: 12px 0">Réalisations</a>
+<a href="entreprise.html" style="color: #111111; text-decoration: none; padding: 12px 0">L'entreprise</a>
+<a href="livraison-support.html" style="color: #111111; text-decoration: none; padding: 12px 0">Livraison &amp; support</a>
+<a href="contact.html" style="color: #111111; text-decoration: none; padding: 12px 0">Contact</a>
+</div>
+<a href="contact.html" style="background: #C5313A; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 15px; text-transform: uppercase; letter-spacing: 0.04em; padding: 0 22px; height: 48px; display: inline-flex; align-items: center">Demander un devis</a>
+</nav>
+</header>
+
+<!-- INTRO -->
+<section style="background: #FFFFFF">
+<div style="max-width: 1280px; margin: 0 auto; padding: 28px 24px 48px; display: flex; flex-direction: column; gap: 24px">
+<nav aria-label="Fil d'Ariane" style="font-size: 14px; color: #555555; display: flex; flex-wrap: wrap; gap: 8px">
+<a href="index.html" style="color: #555555">Accueil</a><span aria-hidden="true">/</span>
+<span aria-current="page" style="color: #111111; font-weight: 600">Produits</span>
+</nav>
+<div style="display: flex; flex-wrap: wrap; gap: 20px 64px; align-items: flex-end; justify-content: space-between">
+<h1 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(40px, 4.4vw, 60px); line-height: 1; text-transform: uppercase">Nos produits</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #333333; max-width: 620px">Plus de 35 modèles de bungalows et conteneurs modulaires, en acier galvanisé et panneaux sandwich isolés. Livrés préassemblés ou en kit au Sénégal et dans toute l'Afrique.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; border-top: 2px solid #111111; padding-top: 20px">
+<template data-scfor list="{{ cats }}" as="c" hint-placeholder-count="7">
+<a href="#{{ c.id }}" style="text-decoration: none; color: #111111; font-weight: 600; font-size: 15px; border: 1px solid #D3D3CF; padding: 10px 14px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">{{ c.name }}</a>
+</template>
+</div>
+</div>
+</section>
+
+<!-- CATEGORY ROWS -->
+<section style="background: #F4F4F2; border-top: 1px solid #E4E4E1">
+<div style="max-width: 1280px; margin: 0 auto; padding: 56px 24px 88px; display: flex; flex-direction: column; gap: 24px">
+<template data-scfor list="{{ cats }}" as="c" hint-placeholder-count="7">
+<article id="{{ c.id }}" style="background: #FFFFFF; display: flex; flex-wrap: wrap">
+<a href="{{ c.href }}" style="flex: 1 1 380px; min-width: 0; aspect-ratio: 4 / 3; max-height: 340px; background: #D9D9D6; position: relative; overflow: hidden; display: block" aria-label="{{ c.name }}">
+<img src="{{ c.photo }}" alt="{{ c.name }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+</a>
+<div style="flex: 999 1 520px; min-width: 0; padding: 32px 36px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; gap: 6px 20px; align-items: baseline; justify-content: space-between">
+<h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 34px; line-height: 1; text-transform: uppercase"><a href="{{ c.href }}" style="color: #111111; text-decoration: none">{{ c.name }}</a></h2>
+<span style="font-size: 15px; font-weight: 600; color: #C5313A">{{ c.meta }}</span>
+</div>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #444444; max-width: 640px">{{ c.desc }}</p>
+<template data-scif value="{{ c.hasRefs }}" hint-placeholder-val="{{ true }}">
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px" aria-label="Références">
+<template data-scfor list="{{ c.refs }}" as="r" hint-placeholder-count="6">
+<li style="font-size: 13px; font-weight: 600; letter-spacing: 0.02em; background: #F4F4F2; padding: 5px 9px">{{ r }}</li>
+</template>
+</ul>
+</template>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: auto; padding-top: 8px">
+<a href="{{ c.href }}" style="color: #C5313A; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; font-size: 15px; padding: 10px 0">{{ c.cta }} →</a>
+<a href="contact.html" style="color: #111111; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; font-size: 15px; padding: 10px 0">Demander un devis</a>
+</div>
+</div>
+</article>
+</template>
+</div>
+</section>
+
+<!-- CUSTOM BAND -->
+<section style="background: #111111; color: #FFFFFF">
+<div style="max-width: 1280px; margin: 0 auto; padding: 80px 24px; display: flex; flex-wrap: wrap; gap: 24px 64px; align-items: flex-end; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 720px">
+<h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(34px, 4.4vw, 56px); line-height: 1; text-transform: uppercase">Vous ne trouvez pas votre modèle ?</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #CFCFCF">Envoyez-nous votre plan ou décrivez votre besoin : dimensions, cloisons, ouvertures et équipements sont adaptés à votre projet.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="contact.html" style="background: #C5313A; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 16px; text-transform: uppercase; letter-spacing: 0.04em; padding: 0 26px; height: 54px; display: inline-flex; align-items: center">Demander un devis</a>
+<a href="https://wa.me/221000000000" style="border: 2px solid #FFFFFF; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 16px; text-transform: uppercase; letter-spacing: 0.04em; padding: 0 22px; height: 54px; box-sizing: border-box; display: inline-flex; align-items: center">WhatsApp</a>
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer style="background: #111111; color: #BDBDBD; border-top: 1px solid #2E2E2E">
+<div style="max-width: 1280px; margin: 0 auto; padding: 48px 24px 28px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-wrap: wrap; gap: 32px 64px; justify-content: space-between; align-items: flex-start">
+<div style="background: #FFFFFF; padding: 10px 14px; line-height: 0"><img src="logo-mt-senegal.png" alt="MT Senegal" style="height: 54px; width: auto"></div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px 36px; font-size: 15px">
+<a href="produits.html" style="color: #FFFFFF; text-decoration: none">Produits</a>
+<a href="realisations.html" style="color: #FFFFFF; text-decoration: none">Réalisations</a>
+<a href="entreprise.html" style="color: #FFFFFF; text-decoration: none">L'entreprise</a>
+<a href="livraison-support.html" style="color: #FFFFFF; text-decoration: none">Livraison &amp; support</a>
+<a href="contact.html" style="color: #FFFFFF; text-decoration: none">Contact</a>
+</div>
+</div>
+<div style="border-top: 1px solid #2E2E2E; padding-top: 20px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; font-size: 14px">
+<span>© 2026 MT Senegal</span>
+<span style="display: flex; flex-wrap: wrap; gap: 8px 20px"><a href="mentions-legales.html" style="color: #BDBDBD">Mentions légales</a><a href="confidentialite.html" style="color: #BDBDBD">Politique de confidentialité</a></span>
+</div>
+</div>
+</footer>
+
+</div>
+</template>
+<script type="text/dc-logic" id="dc-logic">
+class Component extends DCLogic {
+  renderVals() {
+    const cats = [
+      { id: "bureau", href: "conteneurs-bureau.html", name: "Conteneurs bureau", photo: "conteneur-bureau.webp", meta: "6 modèles · 7,2 à 28,8 m²", desc: "Bureaux de chantier, bureaux de direction et salles de réunion. Modules juxtaposables et superposables jusqu'au R+2.", refs: ["OC-A3000.1", "OC-A6000.1", "OC-A6000.2", "OC-A6000.3", "OC-A6000.4", "OC-12"], cta: "Voir les 6 modèles" },
+      { id: "vestiaires", href: "conteneurs-vestiaires.html", name: "Conteneurs vestiaires", photo: "conteneur-vestiaire.webp", meta: "6 modèles · 7,2 à 14,4 m²", desc: "Vestiaires pour le personnel, avec ou sans douches et WC intégrés.", refs: ["LC-A3000.4", "LC-A3000.1", "LC-A6000.1", "LC-A6000.2", "LC-10", "LC-11"], cta: "Voir les 6 modèles" },
+      { id: "sanitaires", href: "blocs-sanitaires.html", name: "Blocs sanitaires", photo: "bloc-sanitaire.webp", meta: "15 modèles · WC, douches, combinés", desc: "Cabines WC, douches, urinoirs et blocs sanitaires combinés, dont des modèles accessibles PMR. De 2,05 à 14,4 m².", refs: ["SN-24", "SN-20", "SC-A2000.1", "SN-25", "SN-22", "SC-A3000.4", "+ 9 modèles"], cta: "Voir les 15 modèles" },
+      { id: "bases-vie", href: "bases-vie.html", name: "Bases vie", photo: "projet-3.jpg", meta: "8 modules · réfectoires jusqu'à 44 places", desc: "Ensembles complets pour chantiers et sites isolés : bureaux, réfectoires, vestiaires et sanitaires assemblés selon vos effectifs.", refs: ["HS-10", "HS-15", "HS-17", "OC-A6000.1", "LC-A6000.2", "SC-A6000.1", "+ 2 modules"], cta: "Voir les modules" },
+      { id: "postes-de-garde", href: "postes-de-garde.html", name: "Postes de garde", photo: "poste-de-garde.webp", meta: "3 modèles · 2,05 à 7,2 m²", desc: "Guérites de gardiennage et postes de contrôle d'accès, du poste individuel au poste avec espace bureau.", refs: ["GH-1500.1", "GH-1500.2", "OC-A3000.1"], cta: "Voir les 3 modèles" },
+      { id: "batiments", href: "batiments-prefabriques.html", name: "Bâtiments préfabriqués", photo: "projet-2.webp", meta: "Sur mesure · R+1 et R+2", desc: "Bâtiments modulaires de bureaux, d'hébergement, écoles ou centres de santé, réalisés par assemblage de modules selon vos plans.", refs: [], cta: "Découvrir" },
+      { id: "hangars", href: "hangars-metalliques.html", name: "Hangars métalliques", photo: "hangar.webp", meta: "Sur mesure", desc: "Structures en acier à grande portée pour entrepôts, ateliers et abris de matériel.", refs: [], cta: "Découvrir" }
+    ];
+    return { cats: cats.map((c) => Object.assign({}, c, { hasRefs: c.refs.length > 0 })) };
+  }
+}
+</script>
+<script type="application/json" id="dc-props">{}</script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Réalisations — MT Senegal</title>
+<link rel="icon" type="image/png" href="logo-mt-senegal.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&amp;family=Barlow+Condensed:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+
+<script src="dc-lite.js"></script>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+
+<div style="font-family: Barlow, 'Helvetica Neue', Arial, sans-serif; color: #111111; background: #FFFFFF; width: 100%; font-size: 17px">
+
+
+<div style="font-family: Barlow, 'Helvetica Neue', Arial, sans-serif; color: #111111; width: 100%">
+<div style="background: #111111; color: #D8D8D8; font-size: 14px">
+<div style="max-width: 1280px; margin: 0 auto; padding: 9px 24px; display: flex; flex-wrap: wrap; gap: 6px 28px; justify-content: space-between; align-items: center">
+<span>Livraison et support technique dans toute l'Afrique</span>
+<div style="display: flex; flex-wrap: wrap; gap: 6px 24px">
+<a href="https://wa.me/221000000000" style="color: #FFFFFF; text-decoration: none">WhatsApp +221 [XX XXX XX XX]</a>
+<a href="mailto:contact@mtsenegal.com" style="color: #FFFFFF; text-decoration: none">contact@mtsenegal.com</a>
+</div>
+</div>
+</div>
+<header style="background: #FFFFFF; border-bottom: 1px solid #E4E4E1">
+<nav aria-label="Navigation principale" style="max-width: 1280px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; gap: 12px 40px; align-items: center; justify-content: space-between">
+<a href="index.html" aria-label="MT Senegal — accueil" style="display: block; line-height: 0">
+<img src="logo-mt-senegal.png" alt="MT Senegal — Prefabricated Building Solutions" style="height: 62px; width: auto">
+</a>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 30px; font-size: 16px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em">
+<a href="produits.html" style="color: #111111; text-decoration: none; padding: 12px 0; border-bottom: 2px solid transparent">Produits</a>
+<a href="realisations.html" style="color: #C5313A; text-decoration: none; padding: 12px 0; border-bottom: 2px solid #C5313A">Réalisations</a>
+<a href="entreprise.html" style="color: #111111; text-decoration: none; padding: 12px 0; border-bottom: 2px solid transparent">L'entreprise</a>
+<a href="livraison-support.html" style="color: #111111; text-decoration: none; padding: 12px 0; border-bottom: 2px solid transparent">Livraison &amp; support</a>
+<a href="contact.html" style="color: #111111; text-decoration: none; padding: 12px 0; border-bottom: 2px solid transparent">Contact</a>
+</div>
+<a href="contact.html" style="background: #C5313A; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 15px; text-transform: uppercase; letter-spacing: 0.04em; padding: 0 22px; height: 48px; display: inline-flex; align-items: center">Demander un devis</a>
+</nav>
+</header>
+</div>
+
+<section style="background: #FFFFFF">
+<div style="max-width: 1280px; margin: 0 auto; padding: 28px 24px; display: flex; flex-direction: column; gap: 24px">
+<nav aria-label="Fil d'Ariane" style="font-size: 14px; color: #555555; display: flex; flex-wrap: wrap; gap: 8px">
+<a href="index.html" style="color: #555555">Accueil</a><span aria-hidden="true">/</span><span aria-current="page" style="color: #111111; font-weight: 600">Réalisations</span>
+</nav>
+<div style="display: flex; flex-wrap: wrap; gap: 20px 64px; align-items: flex-end; justify-content: space-between; padding-bottom: 48px">
+<h1 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(40px, 4.4vw, 60px); line-height: 1; text-transform: uppercase">Réalisations</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #333333; max-width: 620px">Bases vie, bâtiments modulaires et bureaux livrés et installés par nos équipes. Chaque projet est adapté au site, à l'effectif et au délai du client.</p>
+</div>
+</div>
+</section>
+<section style="background: #F4F4F2; border-top: 1px solid #E4E4E1">
+<div style="max-width: 1280px; margin: 0 auto; padding: 56px 24px; display: flex; flex-direction: column; gap: 28px">
+<div role="group" aria-label="Filtrer les projets" style="display: flex; flex-wrap: wrap; gap: 0; border-bottom: 2px solid #111111">
+<template data-scfor list="{{ tabs }}" as="t" hint-placeholder-count="4">
+<button type="button" onClick="{{ t.pick }}" aria-pressed="{{ t.pressed }}" style="min-height: 48px; padding: 0 22px; border: 0; background: {{ t.bg }}; color: {{ t.fg }}; font: inherit; font-weight: 700; font-size: 15px; text-transform: uppercase; letter-spacing: 0.04em; cursor: pointer">{{ t.label }}</button>
+</template>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 24px">
+<template data-scfor list="{{ shown }}" as="p" hint-placeholder-count="3">
+<article style="background: #FFFFFF; display: flex; flex-direction: column">
+<a href="projet-base-vie.html" style="display: block; aspect-ratio: 4 / 3; position: relative; overflow: hidden; background: #D9D9D6"><img src="{{ p.photo }}" alt="{{ p.title }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></a>
+<div style="padding: 22px 24px 24px; display: flex; flex-direction: column; gap: 12px; flex: 1">
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<span style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; padding: 5px 10px; background: #111111; color: #FFFFFF">{{ p.country }}</span>
+<span style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; padding: 5px 10px; background: #F4F4F2">{{ p.cat }}</span>
+</div>
+<h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 28px; line-height: 1.05; text-transform: uppercase"><a href="projet-base-vie.html" style="color: #111111; text-decoration: none">{{ p.title }}</a></h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #444444; flex: 1">{{ p.desc }}</p>
+<a href="projet-base-vie.html" style="align-self: flex-start; color: #C5313A; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; font-size: 14px; padding: 8px 0">Voir le projet →</a>
+</div>
+</article>
+</template>
+</div>
+</div>
+</section>
+<section style="background: #111111; color: #FFFFFF">
+<div style="max-width: 1280px; margin: 0 auto; padding: 80px 24px; display: flex; flex-wrap: wrap; gap: 24px 64px; align-items: flex-end; justify-content: space-between; border-bottom: 1px solid #2E2E2E">
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 720px">
+<h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(34px, 4.4vw, 56px); line-height: 1; text-transform: uppercase">Un projet similaire ?</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #CFCFCF">Décrivez votre site, votre effectif et votre délai : nous vous proposons une solution chiffrée.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="contact.html" style="background: #C5313A; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 16px; text-transform: uppercase; letter-spacing: 0.04em; padding: 0 26px; height: 54px; display: inline-flex; align-items: center">Demander un devis</a>
+<a href="https://wa.me/221000000000" style="border: 2px solid #FFFFFF; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 16px; text-transform: uppercase; letter-spacing: 0.04em; padding: 0 22px; height: 54px; box-sizing: border-box; display: inline-flex; align-items: center">WhatsApp</a>
+</div>
+</div>
+</section>
+
+
+<footer style="font-family: Barlow, 'Helvetica Neue', Arial, sans-serif; background: #111111; color: #BDBDBD; width: 100%">
+<div style="max-width: 1280px; margin: 0 auto; padding: 56px 24px 28px; display: flex; flex-direction: column; gap: 36px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 16px; align-items: flex-start">
+<div style="background: #FFFFFF; padding: 10px 14px; line-height: 0"><img src="logo-mt-senegal.png" alt="MT Senegal" style="height: 54px; width: auto"></div>
+<p style="margin: 0; font-size: 15px; line-height: 1.6">Bâtiments préfabriqués et conteneurs modulaires, livrés et installés au Sénégal et dans toute l'Afrique.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; font-size: 15px">
+<span style="color: #FFFFFF; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; font-size: 14px">Produits</span>
+<a href="conteneurs-bureau.html" style="color: #BDBDBD; text-decoration: none">Conteneurs bureau</a>
+<a href="conteneurs-vestiaires.html" style="color: #BDBDBD; text-decoration: none">Conteneurs vestiaires</a>
+<a href="blocs-sanitaires.html" style="color: #BDBDBD; text-decoration: none">Blocs sanitaires</a>
+<a href="bases-vie.html" style="color: #BDBDBD; text-decoration: none">Bases vie</a>
+<a href="postes-de-garde.html" style="color: #BDBDBD; text-decoration: none">Postes de garde</a>
+<a href="batiments-prefabriques.html" style="color: #BDBDBD; text-decoration: none">Bâtiments préfabriqués</a>
+<a href="hangars-metalliques.html" style="color: #BDBDBD; text-decoration: none">Hangars métalliques</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; font-size: 15px">
+<span style="color: #FFFFFF; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; font-size: 14px">Entreprise</span>
+<a href="realisations.html" style="color: #BDBDBD; text-decoration: none">Réalisations</a>
+<a href="entreprise.html" style="color: #BDBDBD; text-decoration: none">L'entreprise</a>
+<a href="livraison-support.html" style="color: #BDBDBD; text-decoration: none">Livraison &amp; support</a>
+<a href="contact.html" style="color: #BDBDBD; text-decoration: none">Contact &amp; devis</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; font-size: 15px">
+<span style="color: #FFFFFF; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; font-size: 14px">Contact</span>
+<span>[Adresse], Dakar, Sénégal</span>
+<a href="tel:+221000000000" style="color: #BDBDBD; text-decoration: none">+221 [XX XXX XX XX]</a>
+<a href="https://wa.me/221000000000" style="color: #BDBDBD; text-decoration: none">WhatsApp +221 [XX XXX XX XX]</a>
+<a href="mailto:contact@mtsenegal.com" style="color: #BDBDBD; text-decoration: none">contact@mtsenegal.com</a>
+</div>
+</div>
+<div style="border-top: 1px solid #2E2E2E; padding-top: 20px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; font-size: 14px">
+<span>© 2026 MT Senegal</span>
+<span style="display: flex; flex-wrap: wrap; gap: 8px 20px"><a href="mentions-legales.html" style="color: #BDBDBD">Mentions légales</a><a href="confidentialite.html" style="color: #BDBDBD">Politique de confidentialité</a></span>
+</div>
+</div>
+</footer>
+
+</div>
+</template>
+<script type="text/dc-logic" id="dc-logic">
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { tab: "Tous" }; }
+  renderVals() {
+    const all = [
+      { cat: "Bâtiments", country: "[Pays]", title: "Bâtiment R+1 et bloc sanitaire", photo: "projet-2.webp", desc: "Bâtiment modulaire sur deux niveaux, complété par un bloc sanitaire de plain-pied." },
+      { cat: "Bases vie", country: "[Pays]", title: "Base vie de chantier", photo: "projet-3.jpg", desc: "Ensemble complet de bureaux, hébergements et sanitaires sur un site de chantier." },
+      { cat: "Bases vie", country: "[Pays]", title: "Ensemble modulaire", photo: "projet-1.webp", desc: "Modules bureaux, chambres et sanitaires installés sur plots." }
+    ];
+    const t = this.state.tab;
+    const names = ["Tous", "Bases vie", "Bâtiments", "Bureaux"];
+    return {
+      shown: t === "Tous" ? all : all.filter((p) => p.cat === t),
+      tabs: names.map((n) => ({ label: n, pressed: n === t ? "true" : "false", bg: n === t ? "#111111" : "transparent", fg: n === t ? "#FFFFFF" : "#111111", pick: () => this.setState({ tab: n }) }))
+    };
+  }
+}
+</script>
+<script type="application/json" id="dc-props">{}</script>
+</body>
+</html>
