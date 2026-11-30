@@ -38,7 +38,7 @@
       if (a.name.indexOf("on") === 0 && m) {
         el.removeAttribute(a.name);
         var fn = lookup(m[1], scope);
-        if (typeof fn === "function") el.addEventListener(a.name.slice(2), function (e) { fn(e); });
+        if (typeof fn === "function") { (el.__dcEv || (el.__dcEv = {}))[a.name.slice(2)] = function (e) { fn(e); }; el.addEventListener(a.name.slice(2), el.__dcEv[a.name.slice(2)]); }
         return;
       }
       if (m) {
@@ -55,13 +55,37 @@
     renderChildren(node.tagName === "TEMPLATE" ? node.content : node, scope, el);
     out.appendChild(el);
   }
+  // Mise à jour minimale du DOM : seuls les éléments modifiés changent (pas de rechargement des images)
+  function syncEvents(o, n) {
+    var oe = o.__dcEv || {}, ne = n.__dcEv || {}, k;
+    for (k in oe) o.removeEventListener(k, oe[k]);
+    for (k in ne) o.addEventListener(k, ne[k]);
+    o.__dcEv = n.__dcEv;
+  }
+  function morph(o, n) {
+    if (o.nodeType !== n.nodeType || o.nodeName !== n.nodeName) { o.parentNode.replaceChild(n, o); return; }
+    if (o.nodeType === 3) { if (o.data !== n.data) o.data = n.data; return; }
+    if (o.nodeType !== 1) return;
+    var i, a;
+    for (i = o.attributes.length - 1; i >= 0; i--) { a = o.attributes[i]; if (!n.hasAttribute(a.name)) o.removeAttribute(a.name); }
+    for (i = 0; i < n.attributes.length; i++) { a = n.attributes[i]; if (o.getAttribute(a.name) !== a.value) o.setAttribute(a.name, a.value); }
+    if (o.tagName === "INPUT" && (o.type === "checkbox" || o.type === "radio")) o.checked = n.checked;
+    else if (o.tagName === "INPUT" && o.type !== "file" && o !== document.activeElement && o.value !== n.value) o.value = n.value;
+    if (o.tagName === "OPTION") o.selected = n.selected;
+    syncEvents(o, n);
+    morphChildren(o, n);
+  }
+  function morphChildren(o, n) {
+    var oc = Array.prototype.slice.call(o.childNodes), nc = Array.prototype.slice.call(n.childNodes), i;
+    for (i = 0; i < nc.length; i++) { if (i < oc.length) morph(oc[i], nc[i]); else o.appendChild(nc[i]); }
+    for (i = nc.length; i < oc.length; i++) o.removeChild(oc[i]);
+  }
   var comp, tpl, root;
   function render() {
-    var frag = document.createDocumentFragment();
-    var ae = document.activeElement, fid = ae && ae.id ? ae.id : null;
-    renderChildren(tpl.content, comp.renderVals(), frag);
-    root.replaceChildren(frag);
-    if (fid) { var f = document.getElementById(fid); if (f) f.focus(); }
+    var fresh = document.createElement("div");
+    renderChildren(tpl.content, comp.renderVals(), fresh);
+    if (!root.firstChild) { while (fresh.firstChild) root.appendChild(fresh.firstChild); return; }
+    morphChildren(root, fresh);
   }
   document.addEventListener("DOMContentLoaded", function () {
     tpl = document.getElementById("dc-tpl"); root = document.getElementById("dc-root");

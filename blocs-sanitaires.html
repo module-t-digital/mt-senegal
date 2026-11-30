@@ -70,6 +70,7 @@ body{margin:0}
 <button type="button" onClick="{{ g.prev }}" aria-label="Photo précédente" style="position: absolute; top: 50%; transform: translateY(-50%); width: 52px; height: 52px; border: 0; background: rgba(17,17,17,0.72); color: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer; left: 12px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
 <button type="button" onClick="{{ g.next }}" aria-label="Photo suivante" style="position: absolute; top: 50%; transform: translateY(-50%); width: 52px; height: 52px; border: 0; background: rgba(17,17,17,0.72); color: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer; right: 12px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
 <span style="position: absolute; right: 12px; bottom: 12px; background: rgba(17,17,17,0.72); color: #FFFFFF; font-size: 14px; font-weight: 600; padding: 6px 10px">{{ g.pos }} / {{ g.count }}</span>
+<div aria-hidden="true" style="display: none"><template data-scfor list="{{ g.pre }}" as="pr" hint-placeholder-count="3"><img src="{{ pr }}" alt=""></template></div>
 </div>
 <div style="display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px">
 <template data-scfor list="{{ g.items }}" as="it" hint-placeholder-count="5">
@@ -671,6 +672,7 @@ class Component extends DCLogic {
     return {
       g: {
         cur: deco(gItems[gi]), pos: gi + 1, count: gN,
+        pre: [1, 2, -1].map((k) => gItems[((gi + k) % gN + gN) % gN].src).filter((x) => x),
         prev: () => this.setState({ gi: gi - 1 }), next: () => this.setState({ gi: gi + 1 }),
         items: gItems.map((x, i) => Object.assign(deco(x), { n: i + 1, pressed: i === gi ? "true" : "false", ring: i === gi ? "#C5313A" : "transparent", pick: () => this.setState({ gi: i }) }))
       },
