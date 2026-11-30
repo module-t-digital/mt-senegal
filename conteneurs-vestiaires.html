@@ -60,16 +60,24 @@ body{margin:0}
 </nav>
 <div style="display: flex; flex-wrap: wrap; gap: 48px; align-items: stretch">
 <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
-<div style="aspect-ratio: 3 / 2; background: #D9D9D6; position: relative; overflow: hidden">
-<img src="{{ d.photo }}" alt="{{ d.name }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<div style="aspect-ratio: 3 / 2; background: #E4E4E1; position: relative; overflow: hidden">
+<template data-scif value="{{ g.cur.hasSrc }}" hint-placeholder-val="{{ true }}">
+<button type="button" onClick="{{ openGal }}" aria-label="Agrandir la photo" style="position: absolute; inset: 0; padding: 0; border: 0; background: #FFFFFF; cursor: zoom-in"><img src="{{ g.cur.src }}" alt="{{ g.cur.alt }}" style="width: 100%; height: 100%; object-fit: {{ g.cur.fit }}; display: block"></button>
+</template>
+<template data-scif value="{{ g.cur.noSrc }}" hint-placeholder-val="{{ false }}">
+<span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 15px; color: #555555">{{ g.cur.ph }}</span>
+</template>
+<button type="button" onClick="{{ g.prev }}" aria-label="Photo précédente" style="position: absolute; top: 50%; transform: translateY(-50%); width: 52px; height: 52px; border: 0; background: rgba(17,17,17,0.72); color: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer; left: 12px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+<button type="button" onClick="{{ g.next }}" aria-label="Photo suivante" style="position: absolute; top: 50%; transform: translateY(-50%); width: 52px; height: 52px; border: 0; background: rgba(17,17,17,0.72); color: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer; right: 12px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
+<span style="position: absolute; right: 12px; bottom: 12px; background: rgba(17,17,17,0.72); color: #FFFFFF; font-size: 14px; font-weight: 600; padding: 6px 10px">{{ g.pos }} / {{ g.count }}</span>
 </div>
-<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
-<div style="aspect-ratio: 4 / 3; background: #D9D9D6; position: relative; overflow: hidden; outline: 2px solid #C5313A; outline-offset: -2px"><img src="{{ d.photo }}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></div>
-<div style="aspect-ratio: 4 / 3; background: #E4E4E1; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #555555; text-align: center; padding: 8px">Photo : vue intérieure</div>
-<div style="aspect-ratio: 4 / 3; background: #FFFFFF; border: 1px solid #E4E4E1; position: relative; overflow: hidden">
-<template data-scif value="{{ d.hasThumbPlan }}" hint-placeholder-val="{{ true }}"><img src="{{ d.thumbPlan }}" alt="Exemple de plan" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain"></template>
-<template data-scif value="{{ d.noThumbPlan }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #555555; text-align: center; padding: 8px">Photo : chantier en cours</span></template>
-</div>
+<div style="display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px">
+<template data-scfor list="{{ g.items }}" as="it" hint-placeholder-count="5">
+<button type="button" onClick="{{ it.pick }}" aria-label="Afficher la photo {{ it.n }}" aria-pressed="{{ it.pressed }}" style="flex: 0 0 calc((100% - 30px) / 4); aspect-ratio: 4 / 3; padding: 0; border: 0; outline: 3px solid {{ it.ring }}; outline-offset: -3px; position: relative; overflow: hidden; background: #E4E4E1; cursor: pointer">
+<template data-scif value="{{ it.hasSrc }}" hint-placeholder-val="{{ true }}"><img src="{{ it.src }}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: {{ it.fit }}; background: #FFFFFF"></template>
+<template data-scif value="{{ it.noSrc }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #555555; padding: 6px; text-align: center">{{ it.ph }}</span></template>
+</button>
+</template>
 </div>
 </div>
 <div style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
@@ -109,9 +117,9 @@ body{margin:0}
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 20px">
 <template data-scfor list="{{ shown }}" as="m" hint-placeholder-count="6">
 <article style="border: 1px solid {{ m.border }}; background: #FFFFFF; display: flex; flex-direction: column">
-<div style="aspect-ratio: 1184 / 813; background: #FFFFFF; border-bottom: 1px solid #E4E4E1; position: relative; overflow: hidden">
+<button type="button" onClick="{{ m.zoom }}" aria-label="Agrandir le plan {{ m.ref }}" style="display: block; width: 100%; aspect-ratio: 1184 / 813; padding: 0; border: 0; border-bottom: 1px solid #E4E4E1; background: #FFFFFF; position: relative; overflow: hidden; cursor: zoom-in">
 <img src="{{ m.plan }}" alt="Plan du modèle {{ m.ref }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain">
-</div>
+</button>
 <div style="padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 10px; flex: 1">
 <div style="display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; justify-content: space-between">
 <h3 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 26px; color: #C5313A">{{ m.ref }}</h3>
@@ -275,6 +283,21 @@ body{margin:0}
 </div>
 </section>
 
+<!-- LIGHTBOX -->
+<template data-scif value="{{ lb.open }}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-modal="true" aria-label="Visionneuse de photos" style="position: fixed; inset: 0; z-index: 50; background: rgba(10,10,10,0.95); color: #FFFFFF; display: flex; flex-direction: column">
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; gap: 16px">
+<span style="font-size: 15px; font-weight: 600">{{ lb.pos }} / {{ lb.count }} · {{ lb.alt }}</span>
+<button type="button" onClick="{{ lb.close }}" aria-label="Fermer" style="width: 48px; height: 48px; border: 0; background: rgba(255,255,255,0.12); color: #FFFFFF; font-size: 28px; line-height: 1; cursor: pointer">×</button>
+</div>
+<div style="flex: 1; min-height: 0; position: relative; display: flex; align-items: center; justify-content: center; padding: 0 72px 24px">
+<img src="{{ lb.src }}" alt="{{ lb.alt }}" style="max-width: 100%; max-height: 100%; object-fit: contain; background: {{ lb.bg }}">
+<button type="button" onClick="{{ lb.prev }}" aria-label="Précédente" style="position: absolute; top: 50%; transform: translateY(-50%); width: 52px; height: 52px; border: 0; background: rgba(17,17,17,0.72); color: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer; left: 12px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+<button type="button" onClick="{{ lb.next }}" aria-label="Suivante" style="position: absolute; top: 50%; transform: translateY(-50%); width: 52px; height: 52px; border: 0; background: rgba(17,17,17,0.72); color: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer; right: 12px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
+</div>
+</div>
+</template>
+
 <!-- FOOTER -->
 <footer style="background: #111111; color: #BDBDBD">
 <div style="max-width: 1280px; margin: 0 auto; padding: 48px 24px 28px; display: flex; flex-direction: column; gap: 32px">
@@ -301,7 +324,7 @@ body{margin:0}
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { sent: false, openFaq: 0, model: null, tab: "Tous" };
+    this.state = { sent: false, openFaq: 0, model: null, tab: "Tous", gi: 0, lbOpen: false, lbSet: "g", lbI: 0 };
   }
   renderVals() {
     const s = this.state;
@@ -563,7 +586,30 @@ class Component extends DCLogic {
     const tab = hasTabs && d.types.indexOf(s.tab) >= 0 ? s.tab : "Tous";
     const list = tab === "Tous" ? d.models : d.models.filter((m) => m.type === tab);
     const tabNames = ["Tous"].concat(d.types);
+    // Galerie : photos du produit puis plans des modèles (sur le site, la liste vient de la médiathèque WordPress)
+    const extra = { "bases-vie": [{ src: "projet-1.webp", alt: "Ensemble modulaire" }, { src: "equipe-montage.jpg", alt: "Montage d'une base vie" }], batiments: [{ src: "equipe-montage.jpg", alt: "Montage d'un bâtiment modulaire" }] };
+    const gItems = [{ src: d.photo, alt: d.name, fit: "cover" }].concat((extra[key] || []).map((x) => Object.assign({ fit: "cover" }, x)))
+      .concat([{ ph: "Photo : vue intérieure" }])
+      .concat(d.models.slice(0, 4).map((m) => ({ src: m.plan, alt: "Plan " + m.ref, fit: "contain" })));
+    if (!d.models.length) gItems.push({ ph: "Photo : chantier en cours" });
+    const gN = gItems.length, gi = ((s.gi % gN) + gN) % gN;
+    const gSrc = gItems.filter((x) => x.src);
+    const mSrc = list.map((m) => ({ src: m.plan, alt: "Plan " + m.ref + " — " + m.title, fit: "contain" }));
+    const lbList = s.lbSet === "m" ? mSrc : gSrc;
+    const lN = Math.max(1, lbList.length), li = ((s.lbI % lN) + lN) % lN, lc = lbList[li] || {};
+    const deco = (x) => Object.assign({}, x, { hasSrc: !!x.src, noSrc: !x.src });
     return {
+      g: {
+        cur: deco(gItems[gi]), pos: gi + 1, count: gN,
+        prev: () => this.setState({ gi: gi - 1 }), next: () => this.setState({ gi: gi + 1 }),
+        items: gItems.map((x, i) => Object.assign(deco(x), { n: i + 1, pressed: i === gi ? "true" : "false", ring: i === gi ? "#C5313A" : "transparent", pick: () => this.setState({ gi: i }) }))
+      },
+      openGal: () => this.setState({ lbOpen: true, lbSet: "g", lbI: Math.max(0, gSrc.indexOf(gItems[gi])) }),
+      lb: {
+        open: s.lbOpen, src: lc.src, alt: lc.alt, pos: li + 1, count: lbList.length, bg: lc.fit === "contain" ? "#FFFFFF" : "transparent",
+        close: () => this.setState({ lbOpen: false }),
+        prev: () => this.setState({ lbI: li - 1 }), next: () => this.setState({ lbI: li + 1 })
+      },
       d: Object.assign({}, d, {
         hasModels: d.models.length > 0, noModels: d.models.length === 0, hasTabs: hasTabs,
         hasThumbPlan: d.models.length > 0, noThumbPlan: d.models.length === 0,
@@ -573,11 +619,12 @@ class Component extends DCLogic {
       tabs: tabNames.map((t) => ({
         label: t, count: t === "Tous" ? d.models.length : d.models.filter((m) => m.type === t).length,
         pressed: t === tab ? "true" : "false", bg: t === tab ? "#111111" : "transparent", fg: t === tab ? "#FFFFFF" : "#111111",
-        pick: () => this.setState({ tab: t })
+        pick: () => this.setState({ tab: t, lbI: 0 })
       })),
-      shown: list.map((m) => Object.assign({}, m, {
+      shown: list.map((m, i) => Object.assign({}, m, {
         border: s.model === m.ref ? "#C5313A" : "#E4E4E1",
-        pick: () => this.setState({ model: m.ref })
+        pick: () => this.setState({ model: m.ref }),
+        zoom: () => this.setState({ lbOpen: true, lbSet: "m", lbI: i })
       })),
       chip: s.model ? "Modèle : " + s.model : "Produit : " + d.name,
       sent: s.sent,
